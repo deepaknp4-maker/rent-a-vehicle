@@ -365,7 +365,7 @@
     .modal {
       background: #fff;
       border-radius: 14px;
-      max-width: 820px;
+      max-width: 840px;
       width: 100%;
       max-height: 94vh;
       overflow-y: auto;
@@ -398,11 +398,11 @@
     .agreement-sheet {
       border: 1.5px solid #0f172a;
       border-radius: 6px;
-      padding: 12px 15px;
+      padding: 11px 14px;
       background: #fff;
       color: #0f172a;
-      font-size: 0.72rem;
-      line-height: 1.32;
+      font-size: 0.7rem;
+      line-height: 1.28;
     }
 
     .agr-header {
@@ -410,32 +410,32 @@
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
     }
 
     .agr-box-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 7px;
+      margin-bottom: 7px;
     }
 
     .agr-subcard {
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       background: #f8fafc;
     }
 
     .agr-subcard-title {
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       color: #0f172a;
       border-bottom: 1px solid #cbd5e1;
       padding-bottom: 2px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .agr-kv {
@@ -451,43 +451,43 @@
     .agr-clauses {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
+      gap: 5px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      padding: 7px 9px;
-      margin-bottom: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
     }
 
-    .clause-item { margin-bottom: 4px; }
+    .clause-item { margin-bottom: 3px; }
     .clause-title {
       font-weight: 800;
       color: #0f172a;
-      font-size: 0.71rem;
+      font-size: 0.68rem;
     }
     .clause-text {
       color: #1e293b;
-      font-size: 0.67rem;
-      line-height: 1.28;
+      font-size: 0.64rem;
+      line-height: 1.25;
     }
     .clause-list {
       padding-left: 13px;
       margin: 1px 0 0;
-      font-size: 0.67rem;
-      line-height: 1.28;
+      font-size: 0.64rem;
+      line-height: 1.25;
     }
 
     .sig-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 28px;
-      margin-top: 18px;
-      padding-top: 4px;
+      margin-top: 15px;
+      padding-top: 3px;
     }
 
     .sig-line {
       border-top: 1px solid #0f172a;
       padding-top: 3px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-align: center;
     }
@@ -642,7 +642,7 @@
             </div>
             <div class="field">
               <label>Registration Number *</label>
-              <input type="text" id="vehReg" required placeholder="e.g. 482910" />
+              <input type="text" id="vehReg" required placeholder="e.g. WP CAB-1234" />
             </div>
             <div class="field">
               <label>Type</label>
@@ -666,7 +666,7 @@
             </div>
             <div class="field">
               <label>Daily Rate *</label>
-              <input type="number" id="vehRate" min="0" step="any" required placeholder="120" />
+              <input type="number" id="vehRate" min="0" step="any" required placeholder="12000" />
             </div>
             <div class="field">
               <label>Daily KM Limit *</label>
@@ -674,7 +674,7 @@
             </div>
             <div class="field">
               <label>Extra KM Rate (/KM) *</label>
-              <input type="number" id="vehExtraKmRate" min="0" step="any" required value="2" />
+              <input type="number" id="vehExtraKmRate" min="0" step="any" required value="50" />
             </div>
             <div class="field">
               <label>Current Odometer (KM) *</label>
@@ -729,8 +729,8 @@
               <input type="text" id="bkgCustomer" required placeholder="Full name" />
             </div>
             <div class="field">
-              <label>Contact Number (WhatsApp) *</label>
-              <input type="text" id="bkgPhone" required placeholder="e.g. 97455123456" />
+              <label>Contact Number (Sri Lanka WhatsApp) *</label>
+              <input type="text" id="bkgPhone" required placeholder="e.g. 0771234567" />
             </div>
             <div class="field">
               <label>Driver's License No *</label>
@@ -740,9 +740,9 @@
               <label>Agreement Language</label>
               <select id="bkgLang">
                 <option value="English">English</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Sinhala">Sinhala</option>
-                <option value="Malayalam">Malayalam</option>
+                <option value="Sinhala">Sinhala (සිංහල)</option>
+                <option value="Tamil">Tamil (தமிழ்)</option>
+                <option value="Malayalam">Malayalam (മലയാളം)</option>
               </select>
             </div>
           </div>
@@ -951,7 +951,7 @@
             </div>
             <div class="field">
               <label>Cost *</label>
-              <input type="number" id="repCost" min="0" step="any" required placeholder="250" />
+              <input type="number" id="repCost" min="0" step="any" required placeholder="5000" />
             </div>
             <div class="field" style="grid-column: span 2;">
               <label>Repair Remarks *</label>
@@ -1087,7 +1087,15 @@
     <div class="modal">
       <div class="modal-head no-print">
         <div class="modal-title">Vehicle Rental Agreement (1-Page PDF)</div>
-        <button class="close-x" onclick="closeModal('agreementModal')">&times;</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="agrModalLangSwitch" onchange="switchAgreementLanguage(this.value)" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;font-weight:600;">
+            <option value="English">English</option>
+            <option value="Sinhala">Sinhala (සිංහල)</option>
+            <option value="Tamil">Tamil (தமிழ்)</option>
+            <option value="Malayalam">Malayalam (മലയാളം)</option>
+          </select>
+          <button class="close-x" onclick="closeModal('agreementModal')">&times;</button>
+        </div>
       </div>
       <div id="agreementSheetContainer"></div>
       <div class="btn-row no-print">
@@ -1110,6 +1118,206 @@
     let homeChart = null;
     let rentsChart = null;
     let activeReturnBooking = null;
+
+    // Multi-language Agreement Dictionary
+    const AGREEMENT_I18N = {
+      English: {
+        title: "VEHICLE RENTAL AGREEMENT",
+        sub: "DriveEase Fleet Management",
+        ref: "Agreement Ref",
+        renter: "Renter",
+        license: "License No",
+        secVeh: "Vehicle Details",
+        makeModel: "Make & Model",
+        yearColor: "Year & Color",
+        regNo: "Registration Number",
+        odoOut: "Odometer Out",
+        fuelType: "Fuel Type",
+        secPeriod: "Rental Period & Rates",
+        pickupDt: "Pickup Date & Time",
+        returnDt: "Return Date & Time",
+        rate: "Rental Rate",
+        perDay: "/ Day",
+        total: "Total",
+        mileage: "Mileage Allowance",
+        excess: "Excess",
+        deposit: "Security Deposit",
+        refundable: "(Refundable upon satisfactory return)",
+        c1Title: "1. Authorized Drivers",
+        c1Body: "The vehicle may only be operated by the Renter and approved additional drivers listed on this agreement. All drivers must meet the minimum age requirement (18 years old) and hold a valid, recognized driver’s license.",
+        c2Title: "2. Vehicle Condition & Return",
+        c2Body: "The Renter acknowledges receiving the vehicle in clean, safe, and roadworthy condition. The Renter agrees to return the vehicle at the agreed date, time, and location in the same condition, subject to normal wear and tear. Late returns may incur additional hourly or daily charges.",
+        c3Title: "3. Prohibited Uses",
+        c3List: [
+          "For illegal purposes such as drug illegal dealing, kidnapping, racing, off-road driving, or towing.",
+          "While the driver is under the influence of alcohol, narcotics, or any impairing medication."
+        ],
+        c4Title: "4. Termination",
+        c4Body: "The Lessor reserves the right to terminate this agreement and repossess the vehicle without notice if the Renter breaches any terms of this agreement.",
+        c5Title: "5. Insurance & Liability",
+        c5List: [
+          "Basic third-party liability insurance is included as required by law.",
+          "In the event of damage, theft, or loss, the Renter is responsible for the insurance deductible/excess, unless optional Collision Damage Waiver (CDW) is purchased.",
+          "Insurance coverage is void if damage occurs due to a breach of these Terms and Conditions, reckless driving, or unauthorized drivers."
+        ],
+        c6Title: "6. Traffic Fines, Tolls, and Violations",
+        c6Body: "The Renter is fully responsible for all traffic violations, parking tickets, speed camera fines, and road tolls incurred during the rental period, plus any applicable administrative processing fees.",
+        c7Title: "7. Accidents, Theft, and Breakdowns",
+        c7Body: "In the event of an accident, theft, or mechanical failure, the Renter must immediately notify the Lessor and report the incident to the local police to obtain an official police report. Repairs must not be carried out without the Lessor’s prior approval.",
+        pendingBal: "Pending Balance",
+        allowedKm: "Total Allowed KM",
+        agreeLine: "I have read and agree to all terms above.",
+        renterSig: "Renter Signature",
+        lessorSig: "Lessor / Authorized Signature"
+      },
+      Sinhala: {
+        title: "වාහන කුලී ගිවිසුම (VEHICLE RENTAL AGREEMENT)",
+        sub: "DriveEase Fleet Management",
+        ref: "ගිවිසුම් අංකය",
+        renter: "කුලීකරු",
+        license: "රියදුරු බලපත්‍ර අංකය",
+        secVeh: "වාහන විස්තර",
+        makeModel: "වාහන වර්ගය සහ මාදිලිය",
+        yearColor: "වර්ෂය සහ වර්ණය",
+        regNo: "ලියාපදිංචි අංකය",
+        odoOut: "ආරම්භක කිලෝමීටර (Odometer Out)",
+        fuelType: "ඉන්ධන වර්ගය",
+        secPeriod: "කුලී කාලය සහ ගාස්තු",
+        pickupDt: "ලබාගන්නා දිනය සහ වේලාව",
+        returnDt: "ආපසු භාරදෙන දිනය සහ වේලාව",
+        rate: "දෛනික ගාස්තුව",
+        perDay: "/ දිනකට",
+        total: "මුළු එකතුව",
+        mileage: "කිලෝමීටර සීමාව",
+        excess: "අමතර ගාස්තුව",
+        deposit: "ආරක්ෂක තැන්පතුව",
+        refundable: "(වාහනය නිසි පරිදි භාරදුන් පසු ආපසු ගෙවනු ලැබේ)",
+        c1Title: "1. අනුමත රියදුරන් (Authorized Drivers)",
+        c1Body: "මෙම ගිවිසුමේ සඳහන් කුලීකරුට සහ අනුමත අතිරේක රියදුරන්ට පමණක් වාහනය පැදවිය හැක. සියලුම රියදුරන් අවම වයස් සීමාව (අවුරුදු 18) සපුරා තිබිය යුතු අතර වලංගු රියදුරු බලපත්‍රයක් තිබිය යුතුය.",
+        c2Title: "2. වාහනයේ තත්ත්වය සහ ආපසු භාරදීම",
+        c2Body: "වාහනය පිරිසිදු, ආරක්ෂිත සහ ධාවනයට සුදුසු තත්ත්වයෙන් ලබාගත් බව කුලීකරු පිළිගනී. එකඟ වූ දිනය, වේලාව සහ ස්ථානයේදී එම තත්ත්වයෙන්ම වාහනය ආපසු භාරදීමට කුලීකරු එකඟ වේ. ප්‍රමාද වී භාරදීම සඳහා අමතර ගාස්තු අය කෙරේ.",
+        c3Title: "3. තහනම් භාවිතයන් (Prohibited Uses)",
+        c3List: [
+          "මත්ද්‍රව්‍ය ජාවාරම්, පැහැරගැනීම්, රේස් පැදීම, මාර්ගයෙන් පිටත ධාවනය (off-road) හෝ වෙනත් වාහන ඇදගෙන යාම (towing) වැනි නීතිවිරෝධී කටයුතු සඳහා භාවිතා නොකළ යුතුය.",
+          "මත්පැන්, මත්ද්‍රව්‍ය හෝ රිය පැදවීමට බාධා කරන ඖෂධ භාවිතා කර සිටින විට වාහනය නොපැදවිය යුතුය."
+        ],
+        c4Title: "4. ගිවිසුම අවසන් කිරීම (Termination)",
+        c4Body: "කුලීකරු මෙම ගිවිසුමේ කිසියම් කොන්දේසියක් කඩ කළහොත් පූර්ව දැනුම්දීමකින් තොරව ගිවිසුම අවලංගු කර වාහනය ආපසු ලබා ගැනීමට හිමිකරුට අයිතිය ඇත.",
+        c5Title: "5. රක්ෂණය සහ වගකීම් (Insurance & Liability)",
+        c5List: [
+          "නීතියෙන් නියම කර ඇති පරිදි මූලික තෙවන පාර්ශවීය රක්ෂණ ආවරණය ඇතුළත් වේ.",
+          "හානියක්, සොරකමක් හෝ අලාභයක් සිදුවුවහොත් CDW ආවරණය ලබාගෙන නොමැති නම් රක්ෂණ අඩුකිරීම්/අතිරික්ත මුදල සඳහා කුලීකරු වගකිව යුතුය.",
+          "කොන්දේසි කඩ කිරීම, නොසැලකිලිමත් රිය පැදවීම හෝ අනවසර රියදුරන් නිසා හානි සිදුවුවහොත් රක්ෂණ ආවරණය අවලංගු වේ."
+        ],
+        c6Title: "6. රථවාහන දඩ සහ මාර්ග ගාස්තු",
+        c6Body: "කුලී කාලය තුළ සිදුවන සියලුම රථවාහන වැරදි, වාහන නැවැත්වීමේ දඩ, වේග සීමා දඩ සහ අධිවේගී මාර්ග ගාස්තු සඳහා කුලීකරු සම්පූර්ණයෙන්ම වගකිව යුතුය.",
+        c7Title: "7. හදිසි අනතුරු, සොරකම් සහ කාර්මික දෝෂ",
+        c7Body: "අනතුරක්, සොරකමක් හෝ කාර්මික දෝෂයක් සිදුවුවහොත් වහාම හිමිකරුට දැනුම් දී පොලිස් වාර්තාවක් ලබා ගත යුතුය. හිමිකරුගේ පූර්ව අනුමැතියකින් තොරව අලුත්වැඩියා නොකළ යුතුය.",
+        pendingBal: "ගෙවීමට ඇති ශේෂය",
+        allowedKm: "අනුමත මුළු KM",
+        agreeLine: "ඉහත සියලු කොන්දේසි කියවා එකඟ වෙමි.",
+        renterSig: "කුලීකරුගේ අත්සන",
+        lessorSig: "හිමිකරුගේ / බලයලත් අත්සන"
+      },
+      Tamil: {
+        title: "வாகன வாடகை ஒப்பந்தம் (VEHICLE RENTAL AGREEMENT)",
+        sub: "DriveEase Fleet Management",
+        ref: "ஒப்பந்த எண்",
+        renter: "வாடகைதாரர்",
+        license: "உரிமம் எண்",
+        secVeh: "வாகன விவரங்கள்",
+        makeModel: "வாகன வகை & மாடல்",
+        yearColor: "ஆண்டு & நிறம்",
+        regNo: "பதிவு எண்",
+        odoOut: "ஆரம்ப கிலோமீட்டர் (Odometer Out)",
+        fuelType: "எரிபொருள் வகை",
+        secPeriod: "வாடகை காலம் & கட்டணங்கள்",
+        pickupDt: "எடுக்கும் தேதி & நேரம்",
+        returnDt: "திரும்ப ஒப்படைக்கும் தேதி & நேரம்",
+        rate: "தினசரி வாடகை",
+        perDay: "/ நாள்",
+        total: "மொத்த தொகை",
+        mileage: "கிலோமீட்டர் வரம்பு",
+        excess: "கூடுதல் கட்டணம்",
+        deposit: "பாதுகாப்பு வைப்புத்தொகை",
+        refundable: "(வாகனம் நல்ல நிலையில் ஒப்படைக்கப்பட்ட பின் திருப்பித் தரப்படும்)",
+        c1Title: "1. அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள் (Authorized Drivers)",
+        c1Body: "இந்த ஒப்பந்தத்தில் குறிப்பிடப்பட்டுள்ள வாடகைதாரர் மற்றும் அங்கீகரிக்கப்பட்ட கூடுதல் ஓட்டுநர்கள் மட்டுமே வாகனத்தை இயக்க வேண்டும். அனைத்து ஓட்டுநர்களும் குறைந்தபட்சம் 18 வயது பூர்த்தியடைந்தவராகவும் செல்லுபடியாகும் ஓட்டுநர் உரிமம் பெற்றவராகவும் இருக்க வேண்டும்.",
+        c2Title: "2. வாகன நிலை மற்றும் திரும்ப ஒப்படைத்தல்",
+        c2Body: "வாகனத்தை சுத்தமான, பாதுகாப்பான மற்றும் இயக்கக்கூடிய நிலையில் பெற்றுக்கொண்டதாக வாடகைதாரர் ஒப்புக்கொள்கிறார். ஒப்புக்கொள்ளப்பட்ட தேதி, நேரம் மற்றும் இடத்தில் அதே நிலையில் வாகனத்தை ஒப்படைக்க வேண்டும். தாமதமாக ஒப்படைத்தால் கூடுதல் கட்டணம் வசூலிக்கப்படும்.",
+        c3Title: "3. தடைசெய்யப்பட்ட பயன்பாடுகள் (Prohibited Uses)",
+        c3List: [
+          "போதைப்பொருள் கடத்தல், கடத்தல், பந்தயம், சாலைக்கு வெளியே ஓட்டுதல் (off-road) அல்லது இழுத்துச் செல்லுதல் (towing) போன்ற சட்டவிரோத செயல்களுக்குப் பயன்படுத்தக்கூடாது.",
+          "மதுபானம், போதைப்பொருள் அல்லது மயக்கம் தரும் மருந்துகளின் தாக்கத்தில் வாகனத்தை இயக்கக்கூடாது."
+        ],
+        c4Title: "4. ஒப்பந்தத்தை ரத்து செய்தல் (Termination)",
+        c4Body: "வாடகைதாரர் இந்த ஒப்பந்தத்தின் எந்தவொரு விதியையும் மீறினால், முன்னறிவிப்பின்றி ஒப்பந்தத்தை ரத்து செய்து வாகனத்தை திரும்பப் பெறும் உரிமை உரிமையாளருக்கு உண்டு.",
+        c5Title: "5. காப்பீடு மற்றும் பொறுப்பு (Insurance & Liability)",
+        c5List: [
+          "சட்டப்படி தேவையான அடிப்படை மூன்றாம் தரப்பு காப்பீடு இதில் அடங்கும்.",
+          "சேதம், திருட்டு அல்லது இழப்பு ஏற்பட்டால், விருப்பமான CDW வாங்கப்படாவிட்டால் காப்பீட்டு கழிவுத் தொகைக்கு வாடகைதாரரே பொறுப்பாவார்.",
+          "விதிமீறல், கவனக்குறைவான ஓட்டுதல் அல்லது அங்கீகரிக்கப்படாத ஓட்டுநர்களால் சேதம் ஏற்பட்டால் காப்பீடு செல்லாது."
+        ],
+        c6Title: "6. போக்குவரத்து அபராதங்கள் மற்றும் சுங்கக் கட்டணங்கள்",
+        c6Body: "வாடகை காலத்தில் ஏற்படும் அனைத்து போக்குவரத்து விதிமீறல்கள், பார்க்கிங் அபராதங்கள், வேகக் கேமரா அபராதங்கள் மற்றும் சாலை சுங்கக் கட்டணங்களுக்கு வாடகைதாரரே முழுப் பொறுப்பாவார்.",
+        c7Title: "7. விபத்துகள், திருட்டு மற்றும் பழுதுகள்",
+        c7Body: "விபத்து, திருட்டு அல்லது இயந்திரக் கோளாறு ஏற்பட்டால் உடனடியாக உரிமையாளருக்குத் தெரிவித்து காவல்துறை அறிக்கை பெற வேண்டும். உரிமையாளரின் முன் அனுமதியின்றி பழுதுபார்க்கக் கூடாது.",
+        pendingBal: "நிலுவைத் தொகை",
+        allowedKm: "அனுமதிக்கப்பட்ட மொத்த KM",
+        agreeLine: "மேற்கண்ட அனைத்து விதிமுறைகளையும் படித்து ஒப்புக்கொள்கிறேன்.",
+        renterSig: "வாடகைதாரர் கையொப்பம்",
+        lessorSig: "உரிமையாளர் / அங்கீகரிக்கப்பட்ட கையொப்பம்"
+      },
+      Malayalam: {
+        title: "വാഹന വാടക കരാർ (VEHICLE RENTAL AGREEMENT)",
+        sub: "DriveEase Fleet Management",
+        ref: "കരാർ നമ്പർ",
+        renter: "വാടകക്കാരൻ",
+        license: "ലൈസൻസ് നമ്പർ",
+        secVeh: "വാഹന വിവരങ്ങൾ",
+        makeModel: "വാഹന മോഡൽ",
+        yearColor: "വർഷവും നിറവും",
+        regNo: "രജിസ്ട്രേഷൻ നമ്പർ",
+        odoOut: "ആരംഭ കിലോമീറ്റർ (Odometer Out)",
+        fuelType: "ഇന്ധന തരം",
+        secPeriod: "വാടക കാലയളവും നിരക്കുകളും",
+        pickupDt: "വാഹനം എടുക്കുന്ന തീയതി & സമയം",
+        returnDt: "തിരികെ നൽകുന്ന തീയതി & സമയം",
+        rate: "ദിവസ വാടക",
+        perDay: "/ ദിവസം",
+        total: "ആകെ തുക",
+        mileage: "കിലോമീറ്റർ പരിധി",
+        excess: "അധിക നിരക്ക്",
+        deposit: "സെക്യൂരിറ്റി ഡെപ്പോസിറ്റ്",
+        refundable: "(വാഹനം തൃപ്തികരമായി തിരികെ നൽകുമ്പോൾ മടക്കി നൽകും)",
+        c1Title: "1. അംഗീകൃത ഡ്രൈവർമാർ (Authorized Drivers)",
+        c1Body: "ഈ കരാറിൽ രേഖപ്പെടുത്തിയിട്ടുള്ള വാടകക്കാരനും അംഗീകൃത അധിക ഡ്രൈവർമാർക്കും മാത്രമേ വാഹനം ഓടിക്കാൻ അനുവാദമുള്ളൂ. എല്ലാ ഡ്രൈവർമാർക്കും കുറഞ്ഞത് 18 വയസ്സ് പ്രായവും സാധുവായ ഡ്രൈവിംഗ് ലൈസൻസും ഉണ്ടായിരിക്കണം.",
+        c2Title: "2. വാഹനത്തിന്റെ അവസ്ഥയും തിരികെ നൽകലും",
+        c2Body: "വാഹനം വൃത്തിയുള്ളതും സുരക്ഷിതവും യാത്രായോഗ്യവുമായ അവസ്ഥയിലാണ് കൈപ്പറ്റിയതെന്ന് വാടകക്കാരൻ സമ്മതിക്കുന്നു. നിശ്ചയിച്ച തീയതിയിലും സമയത്തും സ്ഥലത്തും അതേ അവസ്ഥയിൽ വാഹനം തിരികെ നൽകേണ്ടതാണ്. വൈകി തിരികെ നൽകിയാൽ അധിക ചാർജ് ഈടാക്കുന്നതാണ്.",
+        c3Title: "3. നിരോധിത ഉപയോഗങ്ങൾ (Prohibited Uses)",
+        c3List: [
+          "മയക്കുമരുന്ന് കടത്ത്, തട്ടിക്കൊണ്ടുപോകൽ, റേസിംഗ്, ഓഫ്-റോഡ് ഡ്രൈവിംഗ്, ടോവിംഗ് തുടങ്ങിയ നിയമവിരുദ്ധ ആവശ്യങ്ങൾക്ക് വാഹനം ഉപയോഗിക്കാൻ പാടില്ല.",
+          "മദ്യം, ലഹരിവസ്തുക്കൾ, അല്ലെങ്കിൽ ഡ്രൈവിംഗിനെ ബാധിക്കുന്ന മരുന്നുകൾ എന്നിവ ഉപയോഗിച്ച് വാഹനം ഓടിക്കാൻ പാടില്ല."
+        ],
+        c4Title: "4. കരാർ റദ്ദാക്കൽ (Termination)",
+        c4Body: "വാടകക്കാരൻ ഈ കരാറിലെ ഏതെങ്കിലും വ്യവസ്ഥകൾ ലംഘിച്ചാൽ മുൻകൂർ അറിയിപ്പ് കൂടാതെ കരാർ റദ്ദാക്കാനും വാഹനം തിരികെ എടുക്കാനും ഉടമയ്ക്ക് അവകാശമുണ്ടായിരിക്കും.",
+        c5Title: "5. ഇൻഷുറൻസും ബാധ്യതയും (Insurance & Liability)",
+        c5List: [
+          "നിയമപ്രകാരമുള്ള അടിസ്ഥാന തേർഡ്-പാർട്ടി ഇൻഷുറൻസ് പരിരക്ഷ ഇതിൽ ഉൾപ്പെടുന്നു.",
+          "കേടുപാടുകൾ, മോഷണം, നഷ്ടം എന്നിവ സംഭവിച്ചാൽ CDW എടുത്തിട്ടില്ലെങ്കിൽ ഇൻഷുറൻസ് ഡിഡക്റ്റിബിൾ/അധിക തുകയ്ക്ക് വാടകക്കാരൻ ഉത്തരവാദിയായിരിക്കും.",
+          "വ്യവസ്ഥകൾ ലംഘിച്ചാലോ അശ്രദ്ധമായി വാഹനം ഓടിച്ചാലോ അംഗീകൃതമല്ലാത്തവർ ഓടിച്ചാലോ ഇൻഷുറൻസ് പരിരക്ഷ അസാധുവാകും."
+        ],
+        c6Title: "6. ട്രാഫിക് പിഴകളും ടോളുകളും",
+        c6Body: "വാടക കാലയളവിൽ ഉണ്ടാകുന്ന എല്ലാ ട്രാഫിക് നിയമലംഘനങ്ങൾ, പാർക്കിംഗ് പിഴകൾ, സ്പീഡ് ക്യാമറ പിഴകൾ, റോഡ് ടോളുകൾ എന്നിവയ്ക്ക് വാടകക്കാരൻ പൂർണ്ണ ഉത്തരവാദിയായിരിക്കും.",
+        c7Title: "7. അപകടങ്ങൾ, മോഷണം, തകരാറുകൾ",
+        c7Body: "അപകടം, മോഷണം, അല്ലെങ്കിൽ യന്ത്രത്തകരാർ എന്നിവ ഉണ്ടായാൽ ഉടൻ ഉടമയെ അറിയിക്കുകയും പോലീസ് റിപ്പോർട്ട് വാങ്ങുകയും വേണം. ഉടമയുടെ മുൻകൂർ അനുമതിയില്ലാതെ അറ്റകുറ്റപ്പണികൾ നടത്താൻ പാടില്ല.",
+        pendingBal: "ബാക്കി അടയ്ക്കാനുള്ള തുക",
+        allowedKm: "അനുവദിച്ച ആകെ KM",
+        agreeLine: "മുകളിൽ പറഞ്ഞ എല്ലാ വ്യവസ്ഥകളും വായിച്ച് സമ്മതിക്കുന്നു.",
+        renterSig: "വാടകക്കാരന്റെ ഒപ്പ്",
+        lessorSig: "ഉടമയുടെ / അംഗീകൃത ഒപ്പ്"
+      }
+    };
 
     // Navigation
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -1145,6 +1353,20 @@
       return String(str ?? "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    // Sri Lanka Phone Number Formatter (+94)
+    function formatSriLankaPhone(raw) {
+      let digits = String(raw || "").replace(/[^\d]/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0094")) {
+        digits = "94" + digits.slice(4);
+      } else if (digits.startsWith("0") && digits.length === 10) {
+        digits = "94" + digits.slice(1);
+      } else if (digits.length === 9 && digits.startsWith("7")) {
+        digits = "94" + digits;
+      }
+      return digits;
     }
 
     async function loadAllData(showAlert = false) {
@@ -1282,7 +1504,7 @@
       if (res.success) {
         document.getElementById("addVehicleForm").reset();
         document.getElementById("vehKmLimit").value = 250;
-        document.getElementById("vehExtraKmRate").value = 2;
+        document.getElementById("vehExtraKmRate").value = 50;
         await loadAllData(false);
         alert("Vehicle added successfully.");
       } else {
@@ -1312,7 +1534,7 @@
       document.getElementById("bkgStartKm").value = v.Current_KM ?? 0;
       document.getElementById("bkgRate").value = v.Daily_Rate ?? 0;
       document.getElementById("bkgKmLimit").value = v.Daily_KM_Limit ?? 250;
-      document.getElementById("bkgExtraKmRate").value = v.Extra_KM_Rate ?? 2;
+      document.getElementById("bkgExtraKmRate").value = v.Extra_KM_Rate ?? 50;
       recalcBooking();
     }
 
@@ -1464,104 +1686,115 @@
       openAgreementModal(draft);
     }
 
+    function switchAgreementLanguage(lang) {
+      if (!window.currentAgreementBooking) return;
+      window.currentAgreementBooking.Agreement_Lang = lang;
+      renderAgreementSheet(window.currentAgreementBooking);
+    }
+
     function openAgreementModal(b) {
+      window.currentAgreementBooking = { ...b };
+      const lang = AGREEMENT_I18N[b.Agreement_Lang] ? b.Agreement_Lang : "English";
+      document.getElementById("agrModalLangSwitch").value = lang;
+      renderAgreementSheet(window.currentAgreementBooking);
+      document.getElementById("btnAgreementWa").onclick = () => sendWhatsAppBooking(window.currentAgreementBooking);
+      openModal("agreementModal");
+    }
+
+    function renderAgreementSheet(b) {
+      const langKey = AGREEMENT_I18N[b.Agreement_Lang] ? b.Agreement_Lang : "English";
+      const t = AGREEMENT_I18N[langKey];
+
       document.getElementById("agreementSheetContainer").innerHTML = `
         <div class="agreement-sheet">
           <div class="agr-header">
             <div>
-              <div style="font-size:1.05rem;font-weight:900;letter-spacing:0.3px;">VEHICLE RENTAL AGREEMENT</div>
-              <div style="font-size:0.7rem;color:#475569;">DriveEase Fleet Management</div>
+              <div style="font-size:1rem;font-weight:900;letter-spacing:0.2px;">${esc(t.title)}</div>
+              <div style="font-size:0.68rem;color:#475569;">${esc(t.sub)}</div>
             </div>
-            <div style="text-align:right;font-size:0.72rem;">
-              <div><strong>Agreement Ref:</strong> ${esc(b.Booking_ID || "AGR")}</div>
-              <div><strong>Renter:</strong> ${esc(b.Customer_Name)} (${esc(b.Phone)})</div>
-              <div><strong>License No:</strong> ${esc(b.License_No)}</div>
+            <div style="text-align:right;font-size:0.69rem;">
+              <div><strong>${esc(t.ref)}:</strong> ${esc(b.Booking_ID || "AGR")}</div>
+              <div><strong>${esc(t.renter)}:</strong> ${esc(b.Customer_Name)} (${esc(b.Phone)})</div>
+              <div><strong>${esc(t.license)}:</strong> ${esc(b.License_No)}</div>
             </div>
           </div>
 
           <div class="agr-box-grid">
             <div class="agr-subcard">
-              <div class="agr-subcard-title">Vehicle Details</div>
-              <div class="agr-kv"><span>Make &amp; Model:</span><strong>${esc(b.Vehicle_Name)}</strong></div>
-              <div class="agr-kv"><span>Year &amp; Color:</span><strong>${esc(b.Year_Color || "-")}</strong></div>
-              <div class="agr-kv"><span>Registration Number:</span><strong>${esc(b.Reg_Number || "-")}</strong></div>
-              <div class="agr-kv"><span>Odometer Out:</span><strong>${fmtNum(b.Start_KM)} km</strong></div>
-              <div class="agr-kv"><span>Fuel Type:</span><strong>${esc(b.Fuel_Type || "Petrol")}</strong></div>
+              <div class="agr-subcard-title">${esc(t.secVeh)}</div>
+              <div class="agr-kv"><span>${esc(t.makeModel)}:</span><strong>${esc(b.Vehicle_Name)}</strong></div>
+              <div class="agr-kv"><span>${esc(t.yearColor)}:</span><strong>${esc(b.Year_Color || "-")}</strong></div>
+              <div class="agr-kv"><span>${esc(t.regNo)}:</span><strong>${esc(b.Reg_Number || "-")}</strong></div>
+              <div class="agr-kv"><span>${esc(t.odoOut)}:</span><strong>${fmtNum(b.Start_KM)} km</strong></div>
+              <div class="agr-kv"><span>${esc(t.fuelType)}:</span><strong>${esc(b.Fuel_Type || "Petrol")}</strong></div>
             </div>
 
             <div class="agr-subcard">
-              <div class="agr-subcard-title">Rental Period &amp; Rates</div>
-              <div class="agr-kv"><span>Pickup Date &amp; Time:</span><strong>${esc(fmtDateTime(b.Pickup_Date_Time))}</strong></div>
-              <div class="agr-kv"><span>Return Date &amp; Time:</span><strong>${esc(fmtDateTime(b.Return_Date_Time))} (${b.Total_Days}d)</strong></div>
-              <div class="agr-kv"><span>Rental Rate:</span><strong>${fmtNum(b.Daily_Rate)} / Day (Total: ${fmtNum(b.Total_Amount)})</strong></div>
-              <div class="agr-kv"><span>Mileage Allowance:</span><strong>${fmtNum(b.Daily_KM_Limit)} km/day (Excess: ${fmtNum(b.Extra_KM_Rate)}/km)</strong></div>
-              <div class="agr-kv"><span>Security Deposit:</span><strong>${fmtNum(b.Security_Deposit || 0)} (Refundable upon satisfactory return)</strong></div>
+              <div class="agr-subcard-title">${esc(t.secPeriod)}</div>
+              <div class="agr-kv"><span>${esc(t.pickupDt)}:</span><strong>${esc(fmtDateTime(b.Pickup_Date_Time))}</strong></div>
+              <div class="agr-kv"><span>${esc(t.returnDt)}:</span><strong>${esc(fmtDateTime(b.Return_Date_Time))} (${b.Total_Days}d)</strong></div>
+              <div class="agr-kv"><span>${esc(t.rate)}:</span><strong>${fmtNum(b.Daily_Rate)} ${esc(t.perDay)} (${esc(t.total)}: ${fmtNum(b.Total_Amount)})</strong></div>
+              <div class="agr-kv"><span>${esc(t.mileage)}:</span><strong>${fmtNum(b.Daily_KM_Limit)} km/day (${esc(t.excess)}: ${fmtNum(b.Extra_KM_Rate)}/km)</strong></div>
+              <div class="agr-kv"><span>${esc(t.deposit)}:</span><strong>${fmtNum(b.Security_Deposit || 0)} ${esc(t.refundable)}</strong></div>
             </div>
           </div>
 
           <div class="agr-clauses">
             <div>
               <div class="clause-item">
-                <div class="clause-title">1. Authorized Drivers</div>
-                <div class="clause-text">The vehicle may only be operated by the Renter and approved additional drivers listed on this agreement. All drivers must meet the minimum age requirement (18 years old) and hold a valid, recognized driver’s license.</div>
+                <div class="clause-title">${esc(t.c1Title)}</div>
+                <div class="clause-text">${esc(t.c1Body)}</div>
               </div>
 
               <div class="clause-item">
-                <div class="clause-title">2. Vehicle Condition &amp; Return</div>
-                <div class="clause-text">The Renter acknowledges receiving the vehicle in clean, safe, and roadworthy condition. The Renter agrees to return the vehicle at the agreed date, time, and location in the same condition, subject to normal wear and tear. Late returns may incur additional hourly or daily charges.</div>
+                <div class="clause-title">${esc(t.c2Title)}</div>
+                <div class="clause-text">${esc(t.c2Body)}</div>
               </div>
 
               <div class="clause-item">
-                <div class="clause-title">3. Prohibited Uses</div>
+                <div class="clause-title">${esc(t.c3Title)}</div>
                 <ul class="clause-list">
-                  <li>For illegal purposes such as drug illegal dealing, kidnapping, racing, off-road driving, or towing.</li>
-                  <li>While the driver is under the influence of alcohol, narcotics, or any impairing medication.</li>
+                  ${t.c3List.map(item => `<li>${esc(item)}</li>`).join("")}
                 </ul>
               </div>
 
               <div class="clause-item">
-                <div class="clause-title">4. Termination</div>
-                <div class="clause-text">The Lessor reserves the right to terminate this agreement and repossess the vehicle without notice if the Renter breaches any terms of this agreement.</div>
+                <div class="clause-title">${esc(t.c4Title)}</div>
+                <div class="clause-text">${esc(t.c4Body)}</div>
               </div>
             </div>
 
             <div>
               <div class="clause-item">
-                <div class="clause-title">5. Insurance &amp; Liability</div>
+                <div class="clause-title">${esc(t.c5Title)}</div>
                 <ul class="clause-list">
-                  <li>Basic third-party liability insurance is included as required by law.</li>
-                  <li>In the event of damage, theft, or loss, the Renter is responsible for the insurance deductible/excess, unless optional Collision Damage Waiver (CDW) is purchased.</li>
-                  <li>Insurance coverage is void if damage occurs due to a breach of these Terms and Conditions, reckless driving, or unauthorized drivers.</li>
+                  ${t.c5List.map(item => `<li>${esc(item)}</li>`).join("")}
                 </ul>
               </div>
 
               <div class="clause-item">
-                <div class="clause-title">6. Traffic Fines, Tolls, and Violations</div>
-                <div class="clause-text">The Renter is fully responsible for all traffic violations, parking tickets, speed camera fines, and road tolls incurred during the rental period, plus any applicable administrative processing fees.</div>
+                <div class="clause-title">${esc(t.c6Title)}</div>
+                <div class="clause-text">${esc(t.c6Body)}</div>
               </div>
 
               <div class="clause-item">
-                <div class="clause-title">7. Accidents, Theft, and Breakdowns</div>
-                <div class="clause-text">In the event of an accident, theft, or mechanical failure, the Renter must immediately notify the Lessor and report the incident to the local police to obtain an official police report. Repairs must not be carried out without the Lessor’s prior approval.</div>
+                <div class="clause-title">${esc(t.c7Title)}</div>
+                <div class="clause-text">${esc(t.c7Body)}</div>
               </div>
             </div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:#334155;">
-            <span><strong>Security Deposit:</strong> ${fmtNum(b.Security_Deposit)} | <strong>Pending Balance:</strong> ${fmtNum(b.Pending_Amount)} | <strong>Total Allowed KM:</strong> ${fmtNum(b.Allowed_KM)} km</span>
-            <span>I have read and agree to all terms above.</span>
+          <div style="display:flex;justify-content:space-between;font-size:0.66rem;color:#334155;">
+            <span><strong>${esc(t.deposit)}:</strong> ${fmtNum(b.Security_Deposit)} | <strong>${esc(t.pendingBal)}:</strong> ${fmtNum(b.Pending_Amount)} | <strong>${esc(t.allowedKm)}:</strong> ${fmtNum(b.Allowed_KM)} km</span>
+            <span>${esc(t.agreeLine)}</span>
           </div>
 
           <div class="sig-row">
-            <div class="sig-line">Renter Signature (${esc(b.Customer_Name)})</div>
-            <div class="sig-line">Lessor / Authorized Signature</div>
+            <div class="sig-line">${esc(t.renterSig)} (${esc(b.Customer_Name)})</div>
+            <div class="sig-line">${esc(t.lessorSig)}</div>
           </div>
         </div>
       `;
-
-      window.currentAgreementBooking = b;
-      document.getElementById("btnAgreementWa").onclick = () => sendWhatsAppBooking(b);
-      openModal("agreementModal");
     }
 
     function downloadAgreementPdf() {
@@ -1585,7 +1818,7 @@
     }
 
     function sendWhatsAppBooking(b) {
-      const cleanPhone = String(b.Phone || "").replace(/[^\d]/g, "");
+      const slPhone = formatSriLankaPhone(b.Phone);
       const msg = [
         `Vehicle Rental Agreement (${b.Booking_ID})`,
         `Vehicle: ${b.Vehicle_Name} (${b.Year_Color || ""}) - Reg: ${b.Reg_Number}`,
@@ -1595,8 +1828,8 @@
         `Mileage Allowance: ${fmtNum(b.Daily_KM_Limit)} km/day (Excess: ${fmtNum(b.Extra_KM_Rate)}/km)`
       ].join("\n");
 
-      const url = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+      const url = slPhone
+        ? `https://wa.me/${slPhone}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
     }

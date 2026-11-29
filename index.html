@@ -3,23 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveEase Fleet - Rent-a-Vehicle Management</title>
+  <title>NPD DriveEase - Rent-a-Vehicle Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg-overlay: rgba(236, 253, 250, 0.84);
+      --card: rgba(255, 255, 255, 0.92);
       --ink: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --accent: #d97706;
+      --muted: #475569;
+      --border: rgba(15, 118, 110, 0.18);
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
       --accent-soft: #fef3c7;
+      --coral: #f97316;
+      --coral-soft: #ffedd5;
       --success: #059669;
       --success-soft: #d1fae5;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
       --info: #0284c7;
       --info-soft: #e0f2fe;
     }
@@ -27,21 +34,26 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
+      background:
+        linear-gradient(135deg, rgba(204, 251, 241, 0.86) 0%, rgba(254, 243, 199, 0.82) 55%, rgba(224, 242, 254, 0.88) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='50%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)' opacity='0.22'/%3E%3Cpath d='M0 640 Q380 540 760 650 T1440 590 L1440 900 L0 900 Z' fill='%230f766e' opacity='0.14'/%3E%3Cpath d='M0 730 Q460 660 920 740 T1440 690 L1440 900 L0 900 Z' fill='%231e293b' opacity='0.16'/%3E%3Cpath d='M0 785 Q520 720 1440 770' stroke='%23f59e0b' stroke-width='5' stroke-dasharray='22 16' fill='none' opacity='0.45'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: cover;
       color: var(--ink);
       line-height: 1.45;
       padding-bottom: 48px;
+      min-height: 100vh;
     }
 
     .topbar {
-      background: var(--primary);
+      background: linear-gradient(90deg, #0f766e 0%, #0d9488 55%, #b45309 100%);
       color: #fff;
-      padding: 12px 18px;
+      padding: 10px 18px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 18px rgba(15, 118, 110, 0.24);
     }
 
     .topbar-inner {
@@ -54,15 +66,21 @@
       gap: 10px;
     }
 
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .brand {
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.2px;
       display: flex;
       align-items: center;
@@ -70,17 +88,17 @@
     }
 
     .brand span.tag {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      padding: 2px 7px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.68rem;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .credit-subtle {
       font-size: 0.72rem;
-      color: #cbd5e1;
+      color: #fef3c7;
       letter-spacing: 0.2px;
     }
 
@@ -92,26 +110,25 @@
     }
 
     .nav-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .nav-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: #fef3c7;
+      border-color: #fef3c7;
+      color: #0f172a;
     }
 
     .container {
@@ -130,15 +147,21 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #0f172a;
     }
 
     .section-sub {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -158,14 +181,20 @@
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
     }
 
+    .stat-card-teal { border-top: 4px solid #0d9488; background: linear-gradient(180deg, rgba(204, 251, 241, 0.55) 0%, rgba(255,255,255,0.95) 45%); }
+    .stat-card-amber { border-top: 4px solid #f59e0b; background: linear-gradient(180deg, rgba(254, 243, 199, 0.65) 0%, rgba(255,255,255,0.95) 45%); }
+    .stat-card-emerald { border-top: 4px solid #059669; background: linear-gradient(180deg, rgba(209, 250, 229, 0.6) 0%, rgba(255,255,255,0.95) 45%); }
+    .stat-card-coral { border-top: 4px solid #f97316; background: linear-gradient(180deg, rgba(255, 237, 213, 0.65) 0%, rgba(255,255,255,0.95) 45%); }
+
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
@@ -186,11 +215,11 @@
 
     .form-subhead {
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
+      color: var(--primary);
+      border-bottom: 2px solid rgba(13, 148, 136, 0.22);
       padding-bottom: 5px;
       margin: 14px 0 10px;
     }
@@ -229,13 +258,13 @@
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
     }
 
     .calc-box {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
+      background: linear-gradient(90deg, rgba(204, 251, 241, 0.45), rgba(254, 243, 199, 0.55));
+      border: 1px dashed #0d9488;
       border-radius: 10px;
       padding: 12px 14px;
       margin-top: 14px;
@@ -247,7 +276,7 @@
     .calc-item strong {
       display: block;
       font-size: 1.05rem;
-      color: var(--primary);
+      color: #0f172a;
     }
 
     .calc-item span {
@@ -267,18 +296,18 @@
       border-radius: 8px;
       padding: 9px 15px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .btn:hover { opacity: 0.92; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
     .btn-info { background: var(--info); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
@@ -298,11 +327,11 @@
     }
 
     th {
-      background: #f8fafc;
+      background: #f0fdfa;
       text-align: left;
       padding: 10px 12px;
       font-weight: 700;
-      color: #334155;
+      color: #134e4a;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -339,7 +368,7 @@
     .alert-bad {
       background: var(--danger-soft);
       color: #991b1b;
-      border: 1px solid #fca5a5;
+      border: 1px solid #fda4af;
     }
 
     .alert-ok {
@@ -365,7 +394,7 @@
     .modal {
       background: #fff;
       border-radius: 14px;
-      max-width: 840px;
+      max-width: 860px;
       width: 100%;
       max-height: 94vh;
       overflow-y: auto;
@@ -402,8 +431,13 @@
       background: #fff;
       color: #0f172a;
       font-size: 0.7rem;
-      line-height: 1.28;
+      line-height: 1.32;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
     }
+
+    .agreement-sheet.lang-sinhala { font-family: "Noto Sans Sinhala", sans-serif; }
+    .agreement-sheet.lang-tamil { font-family: "Noto Sans Tamil", sans-serif; }
+    .agreement-sheet.lang-malayalam { font-family: "Noto Sans Malayalam", sans-serif; }
 
     .agr-header {
       display: flex;
@@ -459,22 +493,9 @@
     }
 
     .clause-item { margin-bottom: 3px; }
-    .clause-title {
-      font-weight: 800;
-      color: #0f172a;
-      font-size: 0.68rem;
-    }
-    .clause-text {
-      color: #1e293b;
-      font-size: 0.64rem;
-      line-height: 1.25;
-    }
-    .clause-list {
-      padding-left: 13px;
-      margin: 1px 0 0;
-      font-size: 0.64rem;
-      line-height: 1.25;
-    }
+    .clause-title { font-weight: 800; color: #0f172a; font-size: 0.68rem; }
+    .clause-text { color: #1e293b; font-size: 0.63rem; line-height: 1.28; }
+    .clause-list { padding-left: 13px; margin: 1px 0 0; font-size: 0.63rem; line-height: 1.28; }
 
     .sig-row {
       display: grid;
@@ -501,9 +522,7 @@
         margin: 0 !important;
         padding: 0 !important;
       }
-      body > *:not(#agreementModal) {
-        display: none !important;
-      }
+      body > *:not(#agreementModal) { display: none !important; }
       #agreementModal {
         display: block !important;
         position: static !important;
@@ -541,12 +560,25 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-wrap">
-        <div class="brand">
-          <span>DriveEase Fleet</span>
-          <span class="tag">Rent-a-Vehicle</span>
+      <div class="brand-row">
+        <!-- NPD Speed-Track & Car Silhouette Emblem -->
+        <svg width="54" height="38" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NPD Speed Car Logo">
+          <rect x="2" y="2" width="92" height="60" rx="12" fill="#0f172a" fill-opacity="0.35" stroke="#fef3c7" stroke-width="1.5"/>
+          <line x1="8" y1="16" x2="26" y2="16" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="6" y1="24" x2="22" y2="24" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <text x="24" y="34" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="900" font-style="italic" font-size="22" letter-spacing="-0.5">NPD</text>
+          <path d="M12 48 Q48 41 86 47" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M52 43 L62 37 L77 37 L85 42 L85 45 L52 45 Z" fill="#fef3c7"/>
+          <circle cx="60" cy="46" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+          <circle cx="79" cy="46" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+        </svg>
+        <div class="brand-wrap">
+          <div class="brand">
+            <span>NPD DriveEase</span>
+            <span class="tag">Sri Lanka Fleet</span>
+          </div>
+          <div class="credit-subtle">Designed &amp; Developed by NPD (Deepak)</div>
         </div>
-        <div class="credit-subtle">Designed &amp; Developed by Deepak</div>
       </div>
 
       <nav class="nav" id="mainNav">
@@ -567,29 +599,29 @@
     <section id="page-home" class="page active">
       <div class="section-head">
         <div>
-          <h1 class="section-title">Fleet Overview</h1>
+          <h1 class="section-title">NPD Fleet Overview</h1>
           <p class="section-sub">Live summary of vehicles, bookings, rents, and repairs</p>
         </div>
         <button class="btn btn-outline btn-sm" onclick="loadAllData(true)">Refresh Data</button>
       </div>
 
       <div class="grid-4">
-        <div class="card">
+        <div class="card stat-card-teal">
           <div class="stat-label">Total Vehicles</div>
           <div class="stat-val" id="statTotalVehicles">0</div>
           <div class="stat-note" id="statAvailSplit">0 Available · 0 Booked</div>
         </div>
-        <div class="card">
+        <div class="card stat-card-amber">
           <div class="stat-label">Active Bookings</div>
           <div class="stat-val" id="statActiveBookings">0</div>
           <div class="stat-note">Currently out on rent</div>
         </div>
-        <div class="card">
+        <div class="card stat-card-emerald">
           <div class="stat-label">Collected / Deposit</div>
           <div class="stat-val" style="color: var(--success);" id="statRentReceived">0</div>
           <div class="stat-note">Received across bookings</div>
         </div>
-        <div class="card">
+        <div class="card stat-card-coral">
           <div class="stat-label">Pending Balance</div>
           <div class="stat-val" style="color: var(--danger);" id="statPendingRent">0</div>
           <div class="stat-note">Balance due from renters</div>
@@ -715,7 +747,7 @@
       <div class="section-head">
         <div>
           <h1 class="section-title">New Booking &amp; Rental Agreement</h1>
-          <p class="section-sub">Complete renter, vehicle, pickup/return date &amp; time, and security deposit details to generate a 1-page agreement</p>
+          <p class="section-sub">Complete renter, ID/license, vehicle, pickup/return date &amp; time, and security deposit details</p>
         </div>
       </div>
 
@@ -737,8 +769,12 @@
               <input type="text" id="bkgLicense" required placeholder="Valid license number" />
             </div>
             <div class="field">
+              <label>ID Number (NIC / Passport) *</label>
+              <input type="text" id="bkgIdNumber" required placeholder="e.g. 199012345678 / N1234567" />
+            </div>
+            <div class="field">
               <label>Agreement Language</label>
-              <select id="bkgLang">
+              <select id="bkgLang" onchange="syncFormLangToPreview()">
                 <option value="English">English</option>
                 <option value="Sinhala">Sinhala (සිංහල)</option>
                 <option value="Tamil">Tamil (தமிழ்)</option>
@@ -1086,7 +1122,7 @@
   <div class="modal-backdrop" id="agreementModal">
     <div class="modal">
       <div class="modal-head no-print">
-        <div class="modal-title">Vehicle Rental Agreement (1-Page PDF)</div>
+        <div class="modal-title">NPD Vehicle Rental Agreement (1-Page PDF)</div>
         <div style="display:flex;gap:8px;align-items:center;">
           <select id="agrModalLangSwitch" onchange="switchAgreementLanguage(this.value)" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;font-weight:600;">
             <option value="English">English</option>
@@ -1119,14 +1155,15 @@
     let rentsChart = null;
     let activeReturnBooking = null;
 
-    // Multi-language Agreement Dictionary
     const AGREEMENT_I18N = {
       English: {
-        title: "VEHICLE RENTAL AGREEMENT",
-        sub: "DriveEase Fleet Management",
+        langClass: "lang-english",
+        title: "NPD VEHICLE RENTAL AGREEMENT",
+        sub: "NPD DriveEase Fleet Management",
         ref: "Agreement Ref",
         renter: "Renter",
         license: "License No",
+        idNo: "ID Number",
         secVeh: "Vehicle Details",
         makeModel: "Make & Model",
         yearColor: "Year & Color",
@@ -1171,16 +1208,18 @@
         lessorSig: "Lessor / Authorized Signature"
       },
       Sinhala: {
-        title: "වාහන කුලී ගිවිසුම (VEHICLE RENTAL AGREEMENT)",
-        sub: "DriveEase Fleet Management",
+        langClass: "lang-sinhala",
+        title: "NPD වාහන කුලී ගිවිසුම",
+        sub: "NPD DriveEase Fleet Management",
         ref: "ගිවිසුම් අංකය",
         renter: "කුලීකරු",
-        license: "රියදුරු බලපත්‍ර අංකය",
+        license: "බලපත්‍ර අංකය",
+        idNo: "හැඳුනුම්පත් අංකය (ID)",
         secVeh: "වාහන විස්තර",
         makeModel: "වාහන වර්ගය සහ මාදිලිය",
         yearColor: "වර්ෂය සහ වර්ණය",
         regNo: "ලියාපදිංචි අංකය",
-        odoOut: "ආරම්භක කිලෝමීටර (Odometer Out)",
+        odoOut: "ආරම්භක කිලෝමීටර (Out)",
         fuelType: "ඉන්ධන වර්ගය",
         secPeriod: "කුලී කාලය සහ ගාස්තු",
         pickupDt: "ලබාගන්නා දිනය සහ වේලාව",
@@ -1191,19 +1230,19 @@
         mileage: "කිලෝමීටර සීමාව",
         excess: "අමතර ගාස්තුව",
         deposit: "ආරක්ෂක තැන්පතුව",
-        refundable: "(වාහනය නිසි පරිදි භාරදුන් පසු ආපසු ගෙවනු ලැබේ)",
-        c1Title: "1. අනුමත රියදුරන් (Authorized Drivers)",
+        refundable: "(නිසි පරිදි භාරදුන් පසු ආපසු ගෙවනු ලැබේ)",
+        c1Title: "1. අනුමත රියදුරන්",
         c1Body: "මෙම ගිවිසුමේ සඳහන් කුලීකරුට සහ අනුමත අතිරේක රියදුරන්ට පමණක් වාහනය පැදවිය හැක. සියලුම රියදුරන් අවම වයස් සීමාව (අවුරුදු 18) සපුරා තිබිය යුතු අතර වලංගු රියදුරු බලපත්‍රයක් තිබිය යුතුය.",
         c2Title: "2. වාහනයේ තත්ත්වය සහ ආපසු භාරදීම",
         c2Body: "වාහනය පිරිසිදු, ආරක්ෂිත සහ ධාවනයට සුදුසු තත්ත්වයෙන් ලබාගත් බව කුලීකරු පිළිගනී. එකඟ වූ දිනය, වේලාව සහ ස්ථානයේදී එම තත්ත්වයෙන්ම වාහනය ආපසු භාරදීමට කුලීකරු එකඟ වේ. ප්‍රමාද වී භාරදීම සඳහා අමතර ගාස්තු අය කෙරේ.",
-        c3Title: "3. තහනම් භාවිතයන් (Prohibited Uses)",
+        c3Title: "3. තහනම් භාවිතයන්",
         c3List: [
-          "මත්ද්‍රව්‍ය ජාවාරම්, පැහැරගැනීම්, රේස් පැදීම, මාර්ගයෙන් පිටත ධාවනය (off-road) හෝ වෙනත් වාහන ඇදගෙන යාම (towing) වැනි නීතිවිරෝධී කටයුතු සඳහා භාවිතා නොකළ යුතුය.",
+          "මත්ද්‍රව්‍ය ජාවාරම්, පැහැරගැනීම්, රේස් පැදීම, මාර්ගයෙන් පිටත ධාවනය හෝ වෙනත් වාහන ඇදගෙන යාම වැනි නීතිවිරෝධී කටයුතු සඳහා භාවිතා නොකළ යුතුය.",
           "මත්පැන්, මත්ද්‍රව්‍ය හෝ රිය පැදවීමට බාධා කරන ඖෂධ භාවිතා කර සිටින විට වාහනය නොපැදවිය යුතුය."
         ],
-        c4Title: "4. ගිවිසුම අවසන් කිරීම (Termination)",
+        c4Title: "4. ගිවිසුම අවසන් කිරීම",
         c4Body: "කුලීකරු මෙම ගිවිසුමේ කිසියම් කොන්දේසියක් කඩ කළහොත් පූර්ව දැනුම්දීමකින් තොරව ගිවිසුම අවලංගු කර වාහනය ආපසු ලබා ගැනීමට හිමිකරුට අයිතිය ඇත.",
-        c5Title: "5. රක්ෂණය සහ වගකීම් (Insurance & Liability)",
+        c5Title: "5. රක්ෂණය සහ වගකීම්",
         c5List: [
           "නීතියෙන් නියම කර ඇති පරිදි මූලික තෙවන පාර්ශවීය රක්ෂණ ආවරණය ඇතුළත් වේ.",
           "හානියක්, සොරකමක් හෝ අලාභයක් සිදුවුවහොත් CDW ආවරණය ලබාගෙන නොමැති නම් රක්ෂණ අඩුකිරීම්/අතිරික්ත මුදල සඳහා කුලීකරු වගකිව යුතුය.",
@@ -1220,16 +1259,18 @@
         lessorSig: "හිමිකරුගේ / බලයලත් අත්සන"
       },
       Tamil: {
-        title: "வாகன வாடகை ஒப்பந்தம் (VEHICLE RENTAL AGREEMENT)",
-        sub: "DriveEase Fleet Management",
+        langClass: "lang-tamil",
+        title: "NPD வாகன வாடகை ஒப்பந்தம்",
+        sub: "NPD DriveEase Fleet Management",
         ref: "ஒப்பந்த எண்",
         renter: "வாடகைதாரர்",
         license: "உரிமம் எண்",
+        idNo: "அடையாள எண் (ID)",
         secVeh: "வாகன விவரங்கள்",
         makeModel: "வாகன வகை & மாடல்",
         yearColor: "ஆண்டு & நிறம்",
         regNo: "பதிவு எண்",
-        odoOut: "ஆரம்ப கிலோமீட்டர் (Odometer Out)",
+        odoOut: "ஆரம்ப கிலோமீட்டர் (Out)",
         fuelType: "எரிபொருள் வகை",
         secPeriod: "வாடகை காலம் & கட்டணங்கள்",
         pickupDt: "எடுக்கும் தேதி & நேரம்",
@@ -1240,19 +1281,19 @@
         mileage: "கிலோமீட்டர் வரம்பு",
         excess: "கூடுதல் கட்டணம்",
         deposit: "பாதுகாப்பு வைப்புத்தொகை",
-        refundable: "(வாகனம் நல்ல நிலையில் ஒப்படைக்கப்பட்ட பின் திருப்பித் தரப்படும்)",
-        c1Title: "1. அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள் (Authorized Drivers)",
+        refundable: "(நல்ல நிலையில் ஒப்படைக்கப்பட்ட பின் திருப்பித் தரப்படும்)",
+        c1Title: "1. அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள்",
         c1Body: "இந்த ஒப்பந்தத்தில் குறிப்பிடப்பட்டுள்ள வாடகைதாரர் மற்றும் அங்கீகரிக்கப்பட்ட கூடுதல் ஓட்டுநர்கள் மட்டுமே வாகனத்தை இயக்க வேண்டும். அனைத்து ஓட்டுநர்களும் குறைந்தபட்சம் 18 வயது பூர்த்தியடைந்தவராகவும் செல்லுபடியாகும் ஓட்டுநர் உரிமம் பெற்றவராகவும் இருக்க வேண்டும்.",
         c2Title: "2. வாகன நிலை மற்றும் திரும்ப ஒப்படைத்தல்",
         c2Body: "வாகனத்தை சுத்தமான, பாதுகாப்பான மற்றும் இயக்கக்கூடிய நிலையில் பெற்றுக்கொண்டதாக வாடகைதாரர் ஒப்புக்கொள்கிறார். ஒப்புக்கொள்ளப்பட்ட தேதி, நேரம் மற்றும் இடத்தில் அதே நிலையில் வாகனத்தை ஒப்படைக்க வேண்டும். தாமதமாக ஒப்படைத்தால் கூடுதல் கட்டணம் வசூலிக்கப்படும்.",
-        c3Title: "3. தடைசெய்யப்பட்ட பயன்பாடுகள் (Prohibited Uses)",
+        c3Title: "3. தடைசெய்யப்பட்ட பயன்பாடுகள்",
         c3List: [
-          "போதைப்பொருள் கடத்தல், கடத்தல், பந்தயம், சாலைக்கு வெளியே ஓட்டுதல் (off-road) அல்லது இழுத்துச் செல்லுதல் (towing) போன்ற சட்டவிரோத செயல்களுக்குப் பயன்படுத்தக்கூடாது.",
+          "போதைப்பொருள் கடத்தல், கடத்தல், பந்தயம், சாலைக்கு வெளியே ஓட்டுதல் அல்லது இழுத்துச் செல்லுதல் போன்ற சட்டவிரோத செயல்களுக்குப் பயன்படுத்தக்கூடாது.",
           "மதுபானம், போதைப்பொருள் அல்லது மயக்கம் தரும் மருந்துகளின் தாக்கத்தில் வாகனத்தை இயக்கக்கூடாது."
         ],
-        c4Title: "4. ஒப்பந்தத்தை ரத்து செய்தல் (Termination)",
+        c4Title: "4. ஒப்பந்தத்தை ரத்து செய்தல்",
         c4Body: "வாடகைதாரர் இந்த ஒப்பந்தத்தின் எந்தவொரு விதியையும் மீறினால், முன்னறிவிப்பின்றி ஒப்பந்தத்தை ரத்து செய்து வாகனத்தை திரும்பப் பெறும் உரிமை உரிமையாளருக்கு உண்டு.",
-        c5Title: "5. காப்பீடு மற்றும் பொறுப்பு (Insurance & Liability)",
+        c5Title: "5. காப்பீடு மற்றும் பொறுப்பு",
         c5List: [
           "சட்டப்படி தேவையான அடிப்படை மூன்றாம் தரப்பு காப்பீடு இதில் அடங்கும்.",
           "சேதம், திருட்டு அல்லது இழப்பு ஏற்பட்டால், விருப்பமான CDW வாங்கப்படாவிட்டால் காப்பீட்டு கழிவுத் தொகைக்கு வாடகைதாரரே பொறுப்பாவார்.",
@@ -1269,16 +1310,18 @@
         lessorSig: "உரிமையாளர் / அங்கீகரிக்கப்பட்ட கையொப்பம்"
       },
       Malayalam: {
-        title: "വാഹന വാടക കരാർ (VEHICLE RENTAL AGREEMENT)",
-        sub: "DriveEase Fleet Management",
+        langClass: "lang-malayalam",
+        title: "NPD വാഹന വാടക കരാർ",
+        sub: "NPD DriveEase Fleet Management",
         ref: "കരാർ നമ്പർ",
         renter: "വാടകക്കാരൻ",
         license: "ലൈസൻസ് നമ്പർ",
+        idNo: "ഐഡി നമ്പർ (ID)",
         secVeh: "വാഹന വിവരങ്ങൾ",
         makeModel: "വാഹന മോഡൽ",
         yearColor: "വർഷവും നിറവും",
         regNo: "രജിസ്ട്രേഷൻ നമ്പർ",
-        odoOut: "ആരംഭ കിലോമീറ്റർ (Odometer Out)",
+        odoOut: "ആരംഭ കിലോമീറ്റർ (Out)",
         fuelType: "ഇന്ധന തരം",
         secPeriod: "വാടക കാലയളവും നിരക്കുകളും",
         pickupDt: "വാഹനം എടുക്കുന്ന തീയതി & സമയം",
@@ -1289,19 +1332,19 @@
         mileage: "കിലോമീറ്റർ പരിധി",
         excess: "അധിക നിരക്ക്",
         deposit: "സെക്യൂരിറ്റി ഡെപ്പോസിറ്റ്",
-        refundable: "(വാഹനം തൃപ്തികരമായി തിരികെ നൽകുമ്പോൾ മടക്കി നൽകും)",
-        c1Title: "1. അംഗീകൃത ഡ്രൈവർമാർ (Authorized Drivers)",
+        refundable: "(തൃപ്തികരമായി തിരികെ നൽകുമ്പോൾ മടക്കി നൽകും)",
+        c1Title: "1. അംഗീകൃത ഡ്രൈവർമാർ",
         c1Body: "ഈ കരാറിൽ രേഖപ്പെടുത്തിയിട്ടുള്ള വാടകക്കാരനും അംഗീകൃത അധിക ഡ്രൈവർമാർക്കും മാത്രമേ വാഹനം ഓടിക്കാൻ അനുവാദമുള്ളൂ. എല്ലാ ഡ്രൈവർമാർക്കും കുറഞ്ഞത് 18 വയസ്സ് പ്രായവും സാധുവായ ഡ്രൈവിംഗ് ലൈസൻസും ഉണ്ടായിരിക്കണം.",
         c2Title: "2. വാഹനത്തിന്റെ അവസ്ഥയും തിരികെ നൽകലും",
         c2Body: "വാഹനം വൃത്തിയുള്ളതും സുരക്ഷിതവും യാത്രായോഗ്യവുമായ അവസ്ഥയിലാണ് കൈപ്പറ്റിയതെന്ന് വാടകക്കാരൻ സമ്മതിക്കുന്നു. നിശ്ചയിച്ച തീയതിയിലും സമയത്തും സ്ഥലത്തും അതേ അവസ്ഥയിൽ വാഹനം തിരികെ നൽകേണ്ടതാണ്. വൈകി തിരികെ നൽകിയാൽ അധിക ചാർജ് ഈടാക്കുന്നതാണ്.",
-        c3Title: "3. നിരോധിത ഉപയോഗങ്ങൾ (Prohibited Uses)",
+        c3Title: "3. നിരോധിത ഉപയോഗങ്ങൾ",
         c3List: [
           "മയക്കുമരുന്ന് കടത്ത്, തട്ടിക്കൊണ്ടുപോകൽ, റേസിംഗ്, ഓഫ്-റോഡ് ഡ്രൈവിംഗ്, ടോവിംഗ് തുടങ്ങിയ നിയമവിരുദ്ധ ആവശ്യങ്ങൾക്ക് വാഹനം ഉപയോഗിക്കാൻ പാടില്ല.",
           "മദ്യം, ലഹരിവസ്തുക്കൾ, അല്ലെങ്കിൽ ഡ്രൈവിംഗിനെ ബാധിക്കുന്ന മരുന്നുകൾ എന്നിവ ഉപയോഗിച്ച് വാഹനം ഓടിക്കാൻ പാടില്ല."
         ],
-        c4Title: "4. കരാർ റദ്ദാക്കൽ (Termination)",
+        c4Title: "4. കരാർ റദ്ദാക്കൽ",
         c4Body: "വാടകക്കാരൻ ഈ കരാറിലെ ഏതെങ്കിലും വ്യവസ്ഥകൾ ലംഘിച്ചാൽ മുൻകൂർ അറിയിപ്പ് കൂടാതെ കരാർ റദ്ദാക്കാനും വാഹനം തിരികെ എടുക്കാനും ഉടമയ്ക്ക് അവകാശമുണ്ടായിരിക്കും.",
-        c5Title: "5. ഇൻഷുറൻസും ബാധ്യതയും (Insurance & Liability)",
+        c5Title: "5. ഇൻഷുറൻസും ബാധ്യതയും",
         c5List: [
           "നിയമപ്രകാരമുള്ള അടിസ്ഥാന തേർഡ്-പാർട്ടി ഇൻഷുറൻസ് പരിരക്ഷ ഇതിൽ ഉൾപ്പെടുന്നു.",
           "കേടുപാടുകൾ, മോഷണം, നഷ്ടം എന്നിവ സംഭവിച്ചാൽ CDW എടുത്തിട്ടില്ലെങ്കിൽ ഇൻഷുറൻസ് ഡിഡക്റ്റിബിൾ/അധിക തുകയ്ക്ക് വാടകക്കാരൻ ഉത്തരവാദിയായിരിക്കും.",
@@ -1319,7 +1362,6 @@
       }
     };
 
-    // Navigation
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1331,13 +1373,8 @@
       });
     });
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function fmtNum(n) {
       const num = Number(n || 0);
@@ -1355,7 +1392,6 @@
       }[m]));
     }
 
-    // Sri Lanka Phone Number Formatter (+94)
     function formatSriLankaPhone(raw) {
       let digits = String(raw || "").replace(/[^\d]/g, "");
       if (!digits) return "";
@@ -1393,11 +1429,7 @@
           body: JSON.stringify({ action, payload })
         });
         const text = await res.text();
-        try {
-          return JSON.parse(text);
-        } catch {
-          return { success: true };
-        }
+        try { return JSON.parse(text); } catch { return { success: true }; }
       } catch (err) {
         await fetch(SCRIPT_URL, {
           method: "POST",
@@ -1591,6 +1623,7 @@
         Customer_Name: document.getElementById("bkgCustomer").value.trim(),
         Phone: document.getElementById("bkgPhone").value.trim(),
         License_No: document.getElementById("bkgLicense").value.trim(),
+        ID_Number: document.getElementById("bkgIdNumber").value.trim(),
         Pickup_Date_Time: pickupDt,
         Return_Date_Time: returnDt,
         Total_Days: days,
@@ -1644,7 +1677,7 @@
           <p style="margin-bottom:10px;">Your booking has been recorded.</p>
           <p><strong>Booking ID:</strong> ${esc(bookingId)}</p>
           <p><strong>Vehicle:</strong> ${esc(savedRecord.Vehicle_Name)} (${esc(savedRecord.Year_Color)}) — ${esc(savedRecord.Reg_Number)}</p>
-          <p><strong>Renter:</strong> ${esc(savedRecord.Customer_Name)}</p>
+          <p><strong>Renter:</strong> ${esc(savedRecord.Customer_Name)} | <strong>ID:</strong> ${esc(savedRecord.ID_Number)}</p>
           <p><strong>Total Rent:</strong> ${fmtNum(savedRecord.Total_Amount)} | <strong>Security Deposit:</strong> ${fmtNum(savedRecord.Security_Deposit)}</p>
           <p><strong>Odometer Out:</strong> ${fmtNum(savedRecord.Start_KM)} KM | <strong>Fuel Type:</strong> ${esc(savedRecord.Fuel_Type)}</p>
         `;
@@ -1677,18 +1710,22 @@
       }
     }
 
+    function syncFormLangToPreview() {
+      const lang = document.getElementById("bkgLang").value;
+      if (window.currentAgreementBooking) {
+        window.currentAgreementBooking.Agreement_Lang = lang;
+      }
+    }
+
     function previewCurrentFormAgreement() {
       const draft = getCurrentBookingDraft();
-      if (!draft.Customer_Name && !draft.Vehicle_ID) {
-        alert("Fill in booking details first to preview the agreement.");
-        return;
-      }
       openAgreementModal(draft);
     }
 
     function switchAgreementLanguage(lang) {
       if (!window.currentAgreementBooking) return;
       window.currentAgreementBooking.Agreement_Lang = lang;
+      document.getElementById("bkgLang").value = lang;
       renderAgreementSheet(window.currentAgreementBooking);
     }
 
@@ -1706,23 +1743,23 @@
       const t = AGREEMENT_I18N[langKey];
 
       document.getElementById("agreementSheetContainer").innerHTML = `
-        <div class="agreement-sheet">
+        <div class="agreement-sheet ${esc(t.langClass)}">
           <div class="agr-header">
             <div>
-              <div style="font-size:1rem;font-weight:900;letter-spacing:0.2px;">${esc(t.title)}</div>
+              <div style="font-size:0.98rem;font-weight:900;letter-spacing:0.2px;">${esc(t.title)}</div>
               <div style="font-size:0.68rem;color:#475569;">${esc(t.sub)}</div>
             </div>
-            <div style="text-align:right;font-size:0.69rem;">
+            <div style="text-align:right;font-size:0.68rem;">
               <div><strong>${esc(t.ref)}:</strong> ${esc(b.Booking_ID || "AGR")}</div>
-              <div><strong>${esc(t.renter)}:</strong> ${esc(b.Customer_Name)} (${esc(b.Phone)})</div>
-              <div><strong>${esc(t.license)}:</strong> ${esc(b.License_No)}</div>
+              <div><strong>${esc(t.renter)}:</strong> ${esc(b.Customer_Name || "-")} (${esc(b.Phone || "-")})</div>
+              <div><strong>${esc(t.idNo)}:</strong> ${esc(b.ID_Number || "-")} | <strong>${esc(t.license)}:</strong> ${esc(b.License_No || "-")}</div>
             </div>
           </div>
 
           <div class="agr-box-grid">
             <div class="agr-subcard">
               <div class="agr-subcard-title">${esc(t.secVeh)}</div>
-              <div class="agr-kv"><span>${esc(t.makeModel)}:</span><strong>${esc(b.Vehicle_Name)}</strong></div>
+              <div class="agr-kv"><span>${esc(t.makeModel)}:</span><strong>${esc(b.Vehicle_Name || "-")}</strong></div>
               <div class="agr-kv"><span>${esc(t.yearColor)}:</span><strong>${esc(b.Year_Color || "-")}</strong></div>
               <div class="agr-kv"><span>${esc(t.regNo)}:</span><strong>${esc(b.Reg_Number || "-")}</strong></div>
               <div class="agr-kv"><span>${esc(t.odoOut)}:</span><strong>${fmtNum(b.Start_KM)} km</strong></div>
@@ -1784,30 +1821,33 @@
             </div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;font-size:0.66rem;color:#334155;">
+          <div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#334155;">
             <span><strong>${esc(t.deposit)}:</strong> ${fmtNum(b.Security_Deposit)} | <strong>${esc(t.pendingBal)}:</strong> ${fmtNum(b.Pending_Amount)} | <strong>${esc(t.allowedKm)}:</strong> ${fmtNum(b.Allowed_KM)} km</span>
             <span>${esc(t.agreeLine)}</span>
           </div>
 
           <div class="sig-row">
-            <div class="sig-line">${esc(t.renterSig)} (${esc(b.Customer_Name)})</div>
+            <div class="sig-line">${esc(t.renterSig)} (${esc(b.Customer_Name || "-")})</div>
             <div class="sig-line">${esc(t.lessorSig)}</div>
           </div>
         </div>
       `;
     }
 
-    function downloadAgreementPdf() {
+    async function downloadAgreementPdf() {
       const el = document.querySelector("#agreementSheetContainer .agreement-sheet");
       if (!el) return;
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
       const b = window.currentAgreementBooking || {};
       const safeName = String(b.Customer_Name || b.Booking_ID || "Agreement").replace(/[^a-zA-Z0-9_-]/g, "_");
       if (typeof html2pdf !== "undefined") {
         const opt = {
-          margin: 6,
-          filename: `Rental_Agreement_${safeName}.pdf`,
+          margin: 5,
+          filename: `NPD_Rental_Agreement_${safeName}.pdf`,
           image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+          html2canvas: { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
           pagebreak: { mode: ["avoid-all"] }
         };
@@ -1820,7 +1860,8 @@
     function sendWhatsAppBooking(b) {
       const slPhone = formatSriLankaPhone(b.Phone);
       const msg = [
-        `Vehicle Rental Agreement (${b.Booking_ID})`,
+        `NPD Vehicle Rental Agreement (${b.Booking_ID})`,
+        `Renter: ${b.Customer_Name} | ID: ${b.ID_Number || "-"} | License: ${b.License_No || "-"}`,
         `Vehicle: ${b.Vehicle_Name} (${b.Year_Color || ""}) - Reg: ${b.Reg_Number}`,
         `Pickup: ${fmtDateTime(b.Pickup_Date_Time)} | Return: ${fmtDateTime(b.Return_Date_Time)}`,
         `Total Rent: ${fmtNum(b.Total_Amount)} | Security Deposit: ${fmtNum(b.Security_Deposit || 0)} | Pending: ${fmtNum(b.Pending_Amount)}`,
@@ -1844,7 +1885,7 @@
         bookedBody.innerHTML = activeBookings.map(b => `
           <tr>
             <td><strong>${esc(b.Vehicle_Name)}</strong><br><span style="font-size:0.76rem;color:var(--muted);">${esc(b.Reg_Number)} · ${esc(b.Year_Color || "")}</span></td>
-            <td>${esc(b.Customer_Name)}<br><span style="font-size:0.76rem;color:var(--muted);">${esc(b.Phone)}</span></td>
+            <td>${esc(b.Customer_Name)}<br><span style="font-size:0.76rem;color:var(--muted);">ID: ${esc(b.ID_Number || "-")} · ${esc(b.Phone)}</span></td>
             <td>Out: ${fmtNum(b.Start_KM)} KM (${esc(b.Fuel_Type || "Petrol")})<br><span style="font-size:0.76rem;color:var(--muted);">Limit: ${fmtNum(b.Allowed_KM)} KM</span></td>
             <td style="white-space:nowrap;">
               <button class="btn btn-outline btn-sm" onclick="openBookingDetails('${esc(b.Booking_ID)}')">Details</button>
@@ -1878,7 +1919,7 @@
         <p><strong>Booking ID:</strong> ${esc(b.Booking_ID)}</p>
         <p><strong>Vehicle:</strong> ${esc(b.Vehicle_Name)} (${esc(b.Year_Color || "-")}) — Reg: ${esc(b.Reg_Number)}</p>
         <p><strong>Renter Name:</strong> ${esc(b.Customer_Name)} | <strong>Contact:</strong> ${esc(b.Phone)}</p>
-        <p><strong>License No:</strong> ${esc(b.License_No)}</p>
+        <p><strong>ID Number:</strong> ${esc(b.ID_Number || "-")} | <strong>License No:</strong> ${esc(b.License_No)}</p>
         <p><strong>Pickup:</strong> ${esc(fmtDateTime(b.Pickup_Date_Time))} | <strong>Return:</strong> ${esc(fmtDateTime(b.Return_Date_Time))} (${b.Total_Days}d)</p>
         <p><strong>Odometer Out:</strong> ${fmtNum(b.Start_KM)} KM | <strong>Fuel Type:</strong> ${esc(b.Fuel_Type || "Petrol")}</p>
         <p><strong>Mileage Allowance:</strong> ${fmtNum(b.Daily_KM_Limit)} KM/day (Total: ${fmtNum(b.Allowed_KM)} KM) | <strong>Excess Rate:</strong> ${fmtNum(b.Extra_KM_Rate)}/KM</p>
@@ -1920,7 +1961,6 @@
       const allowedKm = Number(activeReturnBooking.Allowed_KM || 0);
       const extraRate = Number(activeReturnBooking.Extra_KM_Rate || 0);
       const baseRent = Number(activeReturnBooking.Base_Rent || activeReturnBooking.Total_Amount || 0);
-
       const endKm = Number(document.getElementById("retEndKm").value || startKm);
 
       const drivenKm = Math.max(0, endKm - startKm);
@@ -2120,7 +2160,7 @@
             labels: ["Collected / Deposit", "Pending Balance"],
             datasets: [{
               data: [paid, pending],
-              backgroundColor: ["#059669", "#dc2626"]
+              backgroundColor: ["#059669", "#f97316"]
             }]
           },
           options: { responsive: true, plugins: { legend: { position: "bottom" } } }
@@ -2139,12 +2179,12 @@
               {
                 label: "Collected / Deposit",
                 data: state.bookings.map(b => Number(b.Security_Deposit || 0)),
-                backgroundColor: "#059669"
+                backgroundColor: "#0d9488"
               },
               {
                 label: "Pending",
                 data: state.bookings.map(b => Number(b.Pending_Amount || 0)),
-                backgroundColor: "#d97706"
+                backgroundColor: "#f59e0b"
               }
             ]
           },
@@ -2156,7 +2196,6 @@
       }
     }
 
-    // Initialize defaults
     document.getElementById("repDate").valueAsDate = new Date();
     setDefaultBookingDateTimes();
     recalcBooking();

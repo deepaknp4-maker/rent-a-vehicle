@@ -37,7 +37,7 @@
       background-size: cover;
       color: var(--ink);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 68px;
       min-height: 100vh;
     }
 
@@ -75,7 +75,7 @@
       background: #fff;
       padding: 4px 8px;
       border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .brand-wrap { display: flex; flex-direction: column; gap: 1px; }
@@ -162,6 +162,12 @@
       border-radius: 14px;
       padding: 16px;
       box-shadow: 0 6px 20px rgba(15, 118, 110, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14);
     }
 
     .stat-teal { border-top: 4px solid #0d9488; }
@@ -189,7 +195,12 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.82rem; font-weight: 600; color: #334155; }
     .field input, .field select, .field textarea {
-      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; color: var(--ink);
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
     }
 
     .calc-box {
@@ -207,9 +218,19 @@
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
-      border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn:active { transform: translateY(0px) scale(0.98); }
     .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; }
     .btn-accent { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
@@ -239,6 +260,53 @@
     .modal-title { font-size: 1.08rem; font-weight: 700; }
     .close-x { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; }
 
+    /* Modal Drive-in Animation */
+    @keyframes carPopIn {
+      0% { opacity: 0; transform: translateX(-28px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .modal-backdrop.open .modal { animation: carPopIn 0.28s ease-out; }
+
+    /* Bottom Coastal Car Strip */
+    .coastal-car-strip {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+      border-bottom: 2px dashed rgba(15, 118, 110, 0.28);
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.45), transparent);
+    }
+
+    .moving-car {
+      position: absolute;
+      bottom: 2px;
+      left: -80px;
+      width: 58px;
+      height: 24px;
+      opacity: 0.72;
+      animation: driveAlongCoast 16s linear infinite;
+    }
+
+    .moving-car-2 {
+      position: absolute;
+      bottom: 2px;
+      left: -80px;
+      width: 48px;
+      height: 20px;
+      opacity: 0.45;
+      animation: driveAlongCoast 24s linear infinite;
+      animation-delay: 8s;
+    }
+
+    @keyframes driveAlongCoast {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 160px)); }
+    }
+
     /* Compact 1-Page Printable Agreement */
     .agreement-sheet { border: 1.5px solid #0f172a; border-radius: 6px; padding: 11px 14px; background: #fff; color: #0f172a; font-size: 0.7rem; line-height: 1.32; }
     .agr-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 7px; }
@@ -254,11 +322,18 @@
     .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 15px; }
     .sig-line { border-top: 1px solid #0f172a; padding-top: 3px; font-size: 0.68rem; font-weight: 700; text-align: center; }
 
+    @media (prefers-reduced-motion: reduce) {
+      .moving-car, .moving-car-2, .card, .btn, .modal-backdrop.open .modal {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     @media print {
       @page { size: A4 portrait; margin: 6mm; }
       body > *:not(#agreementModal) { display: none !important; }
       #agreementModal { display: block !important; position: static !important; background: none !important; }
-      .no-print { display: none !important; }
+      .no-print, .coastal-car-strip { display: none !important; }
     }
   </style>
 </head>
@@ -703,6 +778,27 @@
     </div>
   </div>
 
+  <!-- Subtle Coastal Highway Car Strip -->
+  <div class="coastal-car-strip no-print" aria-hidden="true">
+    <svg class="moving-car" viewBox="0 0 64 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 19H56C58.2 19 60 17.2 60 15V13.5C60 11.8 58.8 10.4 57.1 10.1L47 8.5L39.5 3.2C38.5 2.4 37.2 2 35.9 2H21C19.2 2 17.5 2.9 16.5 4.4L12.5 10L6.5 11C5 11.3 4 12.6 4 14.1V15C4 17.2 5.8 19 8 19Z" fill="#0f766e"/>
+      <path d="M21.5 4.5H35.5L42 9.5H16.5L21.5 4.5Z" fill="#e0f2fe"/>
+      <circle cx="17" cy="19" r="5" fill="#0f172a"/>
+      <circle cx="17" cy="19" r="2.2" fill="#fef3c7"/>
+      <circle cx="47" cy="19" r="5" fill="#0f172a"/>
+      <circle cx="47" cy="19" r="2.2" fill="#fef3c7"/>
+      <rect x="55" y="12" width="4" height="2" rx="1" fill="#fef08a"/>
+    </svg>
+    <svg class="moving-car-2" viewBox="0 0 64 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 19H56C58.2 19 60 17.2 60 15V13.5C60 11.8 58.8 10.4 57.1 10.1L47 8.5L39.5 3.2C38.5 2.4 37.2 2 35.9 2H21C19.2 2 17.5 2.9 16.5 4.4L12.5 10L6.5 11C5 11.3 4 12.6 4 14.1V15C4 17.2 5.8 19 8 19Z" fill="#f59e0b"/>
+      <path d="M21.5 4.5H35.5L42 9.5H16.5L21.5 4.5Z" fill="#fef3c7"/>
+      <circle cx="17" cy="19" r="5" fill="#0f172a"/>
+      <circle cx="17" cy="19" r="2.2" fill="#ffffff"/>
+      <circle cx="47" cy="19" r="5" fill="#0f172a"/>
+      <circle cx="47" cy="19" r="2.2" fill="#ffffff"/>
+    </svg>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwFyv-hpoIUUdMginLOosLMI16AiGTgBNUejm4anwggw6g4MCbSCDV93DwsynXesvB/exec";
     const LOCAL_WD_KEY = "aonemagic_withdrawals_v1";
@@ -821,6 +917,7 @@
           const sheetWd = data.withdrawals || [];
           const localWd = getLocalWithdrawals();
           state.withdrawals = sheetWd.length ? sheetWd : localWd;
+          if (sheetWd.length) setLocalWithdrawals(sheetWd);
           renderAll();
           if (showAlert) alert("Data refreshed from Google Sheet.");
         }
@@ -1204,12 +1301,13 @@
       renderAll();
     }
 
-    function deleteLocalWithdrawal(id) {
+    async function deleteLocalWithdrawal(id) {
       if (!confirm("Remove this withdrawal entry?")) return;
-      const list = getLocalWithdrawals().filter(x => x.Withdrawal_ID !== id);
+      const list = state.withdrawals.filter(x => String(x.Withdrawal_ID) !== String(id));
       setLocalWithdrawals(list);
       state.withdrawals = list;
       renderAll();
+      await postAction("deleteWithdrawal", { Withdrawal_ID: id });
     }
 
     function renderWithdrawalsPage() {

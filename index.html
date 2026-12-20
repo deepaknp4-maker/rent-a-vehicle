@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NPD DriveEase - Rent-a-Vehicle Management</title>
+  <title>A One Magic Rent A car - Fleet Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,18 +11,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --bg-overlay: rgba(236, 253, 250, 0.84);
       --card: rgba(255, 255, 255, 0.92);
       --ink: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 118, 110, 0.18);
+      --border: rgba(15, 118, 110, 0.22);
       --primary: #0f766e;
       --primary-dark: #115e59;
       --accent: #f59e0b;
-      --accent-dark: #d97706;
       --accent-soft: #fef3c7;
-      --coral: #f97316;
-      --coral-soft: #ffedd5;
       --success: #059669;
       --success-soft: #d1fae5;
       --danger: #e11d48;
@@ -37,7 +33,7 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
       background:
         linear-gradient(135deg, rgba(240, 253, 250, 0.72) 0%, rgba(254, 243, 199, 0.68) 50%, rgba(224, 242, 254, 0.75) 100%),
-        url("./coastal-bg.jpeg") no-repeat center center fixed;
+        url("./coastal-bg.jpg") no-repeat center center fixed;
       background-size: cover;
       color: var(--ink);
       line-height: 1.45;
@@ -46,17 +42,17 @@
     }
 
     .topbar {
-      background: linear-gradient(90deg, #0f766e 0%, #0d9488 55%, #b45309 100%);
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.96) 0%, rgba(13, 148, 136, 0.95) 55%, rgba(180, 83, 9, 0.96) 100%);
       color: #fff;
       padding: 10px 18px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 18px rgba(15, 118, 110, 0.24);
+      box-shadow: 0 4px 18px rgba(15, 118, 110, 0.25);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -68,19 +64,25 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
+
+    .brand-wrap { display: flex; flex-direction: column; gap: 1px; }
 
     .brand {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -95,11 +97,7 @@
       font-weight: 700;
     }
 
-    .credit-subtle {
-      font-size: 0.72rem;
-      color: #fef3c7;
-      letter-spacing: 0.2px;
-    }
+    .credit-subtle { font-size: 0.72rem; color: #fef3c7; }
 
     .nav {
       display: flex;
@@ -109,33 +107,20 @@
     }
 
     .nav-btn {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .nav-btn.active { background: #fef3c7; border-color: #fef3c7; color: #0f172a; }
 
-    .nav-btn.active {
-      background: #fef3c7;
-      border-color: #fef3c7;
-      color: #0f172a;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
-
+    .container { max-width: 1320px; margin: 18px auto 0; padding: 0 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
@@ -146,28 +131,20 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(8px);
       padding: 12px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
 
-    .section-title {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
+    .section-title { font-size: 1.2rem; font-weight: 800; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); }
 
-    .section-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .grid-4 {
+    .grid-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 13px;
       margin-bottom: 18px;
     }
 
@@ -184,85 +161,39 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.1);
     }
 
-    .stat-card-teal { border-top: 4px solid #0d9488; background: linear-gradient(180deg, rgba(204, 251, 241, 0.55) 0%, rgba(255,255,255,0.95) 45%); }
-    .stat-card-amber { border-top: 4px solid #f59e0b; background: linear-gradient(180deg, rgba(254, 243, 199, 0.65) 0%, rgba(255,255,255,0.95) 45%); }
-    .stat-card-emerald { border-top: 4px solid #059669; background: linear-gradient(180deg, rgba(209, 250, 229, 0.6) 0%, rgba(255,255,255,0.95) 45%); }
-    .stat-card-coral { border-top: 4px solid #f97316; background: linear-gradient(180deg, rgba(255, 237, 213, 0.65) 0%, rgba(255,255,255,0.95) 45%); }
+    .stat-teal { border-top: 4px solid #0d9488; }
+    .stat-amber { border-top: 4px solid #f59e0b; }
+    .stat-emerald { border-top: 4px solid #059669; }
+    .stat-rose { border-top: 4px solid #e11d48; }
+    .stat-indigo { border-top: 4px solid #2563eb; }
 
-    .stat-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .stat-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .stat-label { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.52rem; font-weight: 800; margin-top: 4px; }
+    .stat-note { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 
     .form-subhead {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
       color: var(--primary);
       border-bottom: 2px solid rgba(13, 148, 136, 0.22);
       padding-bottom: 5px;
       margin: 14px 0 10px;
     }
-
     .form-subhead:first-child { margin-top: 0; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: 2px solid var(--primary);
-      border-color: var(--primary);
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #334155; }
+    .field input, .field select, .field textarea {
+      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; color: var(--ink);
     }
 
     .calc-box {
-      background: linear-gradient(90deg, rgba(204, 251, 241, 0.45), rgba(254, 243, 199, 0.55));
+      background: linear-gradient(90deg, rgba(204, 251, 241, 0.55), rgba(254, 243, 199, 0.65));
       border: 1px dashed #0d9488;
       border-radius: 10px;
       padding: 12px 14px;
@@ -271,287 +202,63 @@
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
     }
+    .calc-item strong { display: block; font-size: 1.05rem; }
+    .calc-item span { font-size: 0.76rem; color: var(--muted); }
 
-    .calc-item strong {
-      display: block;
-      font-size: 1.05rem;
-      color: #0f172a;
-    }
-
-    .calc-item span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 15px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      border: none; border-radius: 8px; padding: 9px 15px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
     .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; }
     .btn-accent { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-    .btn-info { background: var(--info); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { background: #f0fdfa; text-align: left; padding: 10px 12px; font-weight: 700; color: #134e4a; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    th {
-      background: #f0fdfa;
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
-      color: #134e4a;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .badge-warn { background: var(--accent-soft); color: #92400e; }
     .badge-ok { background: var(--success-soft); color: #065f46; }
     .badge-bad { background: var(--danger-soft); color: #991b1b; }
-    .badge-info { background: var(--info-soft); color: #075985; }
 
-    .alert-box {
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      margin-top: 12px;
-      font-weight: 600;
-    }
-
-    .alert-bad {
-      background: var(--danger-soft);
-      color: #991b1b;
-      border: 1px solid #fda4af;
-    }
-
-    .alert-ok {
-      background: var(--success-soft);
-      color: #065f46;
-      border: 1px solid #6ee7b7;
-    }
+    .alert-box { padding: 11px 14px; border-radius: 8px; font-size: 0.86rem; margin-top: 12px; font-weight: 600; }
+    .alert-bad { background: var(--danger-soft); color: #991b1b; border: 1px solid #fda4af; }
+    .alert-ok { background: var(--success-soft); color: #065f46; border: 1px solid #6ee7b7; }
 
     /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      z-index: 80;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 80; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 860px;
-      width: 100%;
-      max-height: 94vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
+    .modal { background: #fff; border-radius: 14px; max-width: 860px; width: 100%; max-height: 94vh; overflow-y: auto; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
     .modal-title { font-size: 1.08rem; font-weight: 700; }
-
-    .close-x {
-      background: #f1f5f9;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
+    .close-x { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; }
 
     /* Compact 1-Page Printable Agreement */
-    .agreement-sheet {
-      border: 1.5px solid #0f172a;
-      border-radius: 6px;
-      padding: 11px 14px;
-      background: #fff;
-      color: #0f172a;
-      font-size: 0.7rem;
-      line-height: 1.32;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
-    }
-
-    .agreement-sheet.lang-sinhala { font-family: "Noto Sans Sinhala", sans-serif; }
-    .agreement-sheet.lang-tamil { font-family: "Noto Sans Tamil", sans-serif; }
-    .agreement-sheet.lang-malayalam { font-family: "Noto Sans Malayalam", sans-serif; }
-
-    .agr-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 5px;
-      margin-bottom: 7px;
-    }
-
-    .agr-box-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 7px;
-    }
-
-    .agr-subcard {
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      padding: 5px 8px;
-      background: #f8fafc;
-    }
-
-    .agr-subcard-title {
-      font-weight: 800;
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      color: #0f172a;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 3px;
-    }
-
-    .agr-kv {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 2px;
-    }
-
-    .agr-kv span:first-child { color: #475569; }
-    .agr-kv strong { text-align: right; }
-
-    .agr-clauses {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      padding: 6px 8px;
-      margin-bottom: 6px;
-    }
-
+    .agreement-sheet { border: 1.5px solid #0f172a; border-radius: 6px; padding: 11px 14px; background: #fff; color: #0f172a; font-size: 0.7rem; line-height: 1.32; }
+    .agr-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 7px; }
+    .agr-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+    .agr-subcard { border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; background: #f8fafc; }
+    .agr-subcard-title { font-weight: 800; font-size: 0.69rem; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-bottom: 3px; }
+    .agr-kv { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+    .agr-clauses { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 11px; border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; }
     .clause-item { margin-bottom: 3px; }
-    .clause-title { font-weight: 800; color: #0f172a; font-size: 0.68rem; }
-    .clause-text { color: #1e293b; font-size: 0.63rem; line-height: 1.28; }
-    .clause-list { padding-left: 13px; margin: 1px 0 0; font-size: 0.63rem; line-height: 1.28; }
-
-    .sig-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-top: 15px;
-      padding-top: 3px;
-    }
-
-    .sig-line {
-      border-top: 1px solid #0f172a;
-      padding-top: 3px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-align: center;
-    }
+    .clause-title { font-weight: 800; font-size: 0.68rem; }
+    .clause-text, .clause-list { color: #1e293b; font-size: 0.63rem; line-height: 1.28; }
+    .clause-list { padding-left: 13px; }
+    .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 15px; }
+    .sig-line { border-top: 1px solid #0f172a; padding-top: 3px; font-size: 0.68rem; font-weight: 700; text-align: center; }
 
     @media print {
       @page { size: A4 portrait; margin: 6mm; }
-      html, body {
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
       body > *:not(#agreementModal) { display: none !important; }
-      #agreementModal {
-        display: block !important;
-        position: static !important;
-        inset: auto !important;
-        background: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      #agreementModal .modal {
-        position: static !important;
-        max-height: none !important;
-        overflow: visible !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-      }
+      #agreementModal { display: block !important; position: static !important; background: none !important; }
       .no-print { display: none !important; }
-      .agreement-sheet {
-        border: 1.5px solid #000 !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-btn { padding: 6px 9px; font-size: 0.78rem; }
-      .agr-box-grid, .agr-clauses { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -560,23 +267,18 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-row">
-        <!-- NPD Speed-Track & Car Silhouette Emblem -->
-        <svg width="54" height="38" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NPD Speed Car Logo">
-          <rect x="2" y="2" width="92" height="60" rx="12" fill="#0f172a" fill-opacity="0.35" stroke="#fef3c7" stroke-width="1.5"/>
-          <line x1="8" y1="16" x2="26" y2="16" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="6" y1="24" x2="22" y2="24" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-          <text x="24" y="34" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="900" font-style="italic" font-size="22" letter-spacing="-0.5">NPD</text>
-          <path d="M12 48 Q48 41 86 47" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M52 43 L62 37 L77 37 L85 42 L85 45 L52 45 Z" fill="#fef3c7"/>
-          <circle cx="60" cy="46" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
-          <circle cx="79" cy="46" r="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
-        </svg>
+        <img
+          src="https://www.aonemagic.com/wp-content/uploads/2026/05/LOGO-A1-MAGIC.png"
+          alt="A One Magic Rent A car Logo"
+          class="brand-logo"
+          onerror="this.src='./coastal-bg.jpg'"
+        />
         <div class="brand-wrap">
           <div class="brand">
-            <span>NPD DriveEase</span>
+            <span>A One Magic Rent A car</span>
             <span class="tag">Sri Lanka Fleet</span>
           </div>
-          <div class="credit-subtle">Designed &amp; Developed by NPD (Deepak)</div>
+          <div class="credit-subtle">Managed by NPD · Fleet &amp; Cash Ledger</div>
         </div>
       </div>
 
@@ -586,6 +288,7 @@
         <button class="nav-btn" data-page="booking">Booking</button>
         <button class="nav-btn" data-page="fleet-status">Booked / Available</button>
         <button class="nav-btn" data-page="rents">Rents</button>
+        <button class="nav-btn" data-page="withdrawals">Withdrawals (-)</button>
         <button class="nav-btn" data-page="repairs">Vehicle Repair</button>
         <button class="nav-btn" data-page="history">Vehicle History</button>
       </nav>
@@ -598,38 +301,43 @@
     <section id="page-home" class="page active">
       <div class="section-head">
         <div>
-          <h1 class="section-title">NPD Fleet Overview</h1>
-          <p class="section-sub">Live summary of vehicles, bookings, rents, and repairs</p>
+          <h1 class="section-title">A One Magic Fleet &amp; Cash Overview</h1>
+          <p class="section-sub">Live summary of vehicles, bookings, collected deposits, withdrawals, and balance</p>
         </div>
         <button class="btn btn-outline btn-sm" onclick="loadAllData(true)">Refresh Data</button>
       </div>
 
-      <div class="grid-4">
-        <div class="card stat-card-teal">
+      <div class="grid-5">
+        <div class="card stat-teal">
           <div class="stat-label">Total Vehicles</div>
           <div class="stat-val" id="statTotalVehicles">0</div>
           <div class="stat-note" id="statAvailSplit">0 Available · 0 Booked</div>
         </div>
-        <div class="card stat-card-amber">
+        <div class="card stat-amber">
           <div class="stat-label">Active Bookings</div>
           <div class="stat-val" id="statActiveBookings">0</div>
           <div class="stat-note">Currently out on rent</div>
         </div>
-        <div class="card stat-card-emerald">
+        <div class="card stat-emerald">
           <div class="stat-label">Collected / Deposit</div>
           <div class="stat-val" style="color: var(--success);" id="statRentReceived">0</div>
-          <div class="stat-note">Received across bookings</div>
+          <div class="stat-note">Total cash in</div>
         </div>
-        <div class="card stat-card-coral">
-          <div class="stat-label">Pending Balance</div>
-          <div class="stat-val" style="color: var(--danger);" id="statPendingRent">0</div>
-          <div class="stat-note">Balance due from renters</div>
+        <div class="card stat-rose">
+          <div class="stat-label">Cash Taken (-)</div>
+          <div class="stat-val" style="color: var(--danger);" id="statTotalWithdrawn">-0</div>
+          <div class="stat-note">Expenses / personal withdrawals</div>
+        </div>
+        <div class="card stat-indigo">
+          <div class="stat-label">Balance Cash</div>
+          <div class="stat-val" style="color: #1d4ed8;" id="statBalanceCash">0</div>
+          <div class="stat-note" id="statPendingNote">Pending rent: 0</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3 style="margin-bottom: 10px; font-size: 1rem;">Collected vs Pending</h3>
+          <h3 style="margin-bottom: 10px; font-size: 1rem;">Collected vs Withdrawn &amp; Pending</h3>
           <canvas id="homeRentChart" height="170"></canvas>
         </div>
         <div class="card">
@@ -637,12 +345,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Booking</th>
-                  <th>Vehicle</th>
-                  <th>Customer</th>
-                  <th>Status</th>
-                </tr>
+                <tr><th>Booking</th><th>Vehicle</th><th>Customer</th><th>Status</th></tr>
               </thead>
               <tbody id="homeRecentBookings"></tbody>
             </table>
@@ -663,58 +366,27 @@
       <div class="card" style="margin-bottom: 18px;">
         <form id="addVehicleForm" onsubmit="handleAddVehicle(event)">
           <div class="form-grid">
-            <div class="field">
-              <label>Make &amp; Model *</label>
-              <input type="text" id="vehName" required placeholder="e.g. Toyota Corolla" />
-            </div>
-            <div class="field">
-              <label>Year &amp; Color *</label>
-              <input type="text" id="vehYearColor" required placeholder="e.g. 2024, White" />
-            </div>
-            <div class="field">
-              <label>Registration Number *</label>
-              <input type="text" id="vehReg" required placeholder="e.g. WP CAB-1234" />
-            </div>
+            <div class="field"><label>Make &amp; Model *</label><input type="text" id="vehName" required placeholder="e.g. Toyota Corolla" /></div>
+            <div class="field"><label>Year &amp; Color *</label><input type="text" id="vehYearColor" required placeholder="e.g. 2024, White" /></div>
+            <div class="field"><label>Registration Number *</label><input type="text" id="vehReg" required placeholder="e.g. WP CAB-1234" /></div>
             <div class="field">
               <label>Type</label>
               <select id="vehType">
-                <option value="Sedan">Sedan</option>
-                <option value="SUV">SUV</option>
-                <option value="Hatchback">Hatchback</option>
-                <option value="Van">Van</option>
-                <option value="Bike">Bike</option>
+                <option value="Sedan">Sedan</option><option value="SUV">SUV</option><option value="Hatchback">Hatchback</option><option value="Van">Van</option><option value="Bike">Bike</option>
               </select>
             </div>
             <div class="field">
               <label>Fuel Type *</label>
               <select id="vehFuelType">
-                <option value="Petrol">Petrol</option>
-                <option value="Diesel">Diesel</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Electric">Electric</option>
-                <option value="CNG">CNG</option>
+                <option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option><option value="Electric">Electric</option><option value="CNG">CNG</option>
               </select>
             </div>
-            <div class="field">
-              <label>Daily Rate *</label>
-              <input type="number" id="vehRate" min="0" step="any" required placeholder="12000" />
-            </div>
-            <div class="field">
-              <label>Daily KM Limit *</label>
-              <input type="number" id="vehKmLimit" min="0" step="any" required value="250" />
-            </div>
-            <div class="field">
-              <label>Extra KM Rate (/KM) *</label>
-              <input type="number" id="vehExtraKmRate" min="0" step="any" required value="50" />
-            </div>
-            <div class="field">
-              <label>Current Odometer (KM) *</label>
-              <input type="number" id="vehStartKm" min="0" step="any" required placeholder="45200" />
-            </div>
+            <div class="field"><label>Daily Rate *</label><input type="number" id="vehRate" min="0" step="any" required placeholder="12000" /></div>
+            <div class="field"><label>Daily KM Limit *</label><input type="number" id="vehKmLimit" min="0" step="any" required value="250" /></div>
+            <div class="field"><label>Extra KM Rate (/KM) *</label><input type="number" id="vehExtraKmRate" min="0" step="any" required value="50" /></div>
+            <div class="field"><label>Current Odometer (KM) *</label><input type="number" id="vehStartKm" min="0" step="any" required placeholder="45200" /></div>
           </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnAddVehicle">Save Vehicle</button>
-          </div>
+          <div class="btn-row"><button type="submit" class="btn btn-primary" id="btnAddVehicle">Save Vehicle</button></div>
         </form>
       </div>
 
@@ -723,17 +395,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>ID</th>
-                <th>Make &amp; Model</th>
-                <th>Year &amp; Color</th>
-                <th>Reg Number</th>
-                <th>Fuel Type</th>
-                <th>Rate/Day</th>
-                <th>KM Limit</th>
-                <th>Odometer</th>
-                <th>Status</th>
-              </tr>
+              <tr><th>ID</th><th>Make &amp; Model</th><th>Year &amp; Color</th><th>Reg Number</th><th>Fuel Type</th><th>Rate/Day</th><th>KM Limit</th><th>Odometer</th><th>Status</th></tr>
             </thead>
             <tbody id="vehiclesListBody"></tbody>
           </table>
@@ -752,107 +414,48 @@
 
       <div class="card">
         <form id="bookingForm" onsubmit="handleCreateBooking(event)">
-
           <div class="form-subhead">1. Renter Details</div>
           <div class="form-grid">
-            <div class="field">
-              <label>Renter Full Name *</label>
-              <input type="text" id="bkgCustomer" required placeholder="Full name" />
-            </div>
-            <div class="field">
-              <label>Contact Number (Sri Lanka WhatsApp) *</label>
-              <input type="text" id="bkgPhone" required placeholder="e.g. 0771234567" />
-            </div>
-            <div class="field">
-              <label>Driver's License No *</label>
-              <input type="text" id="bkgLicense" required placeholder="Valid license number" />
-            </div>
-            <div class="field">
-              <label>ID Number (NIC / Passport) *</label>
-              <input type="text" id="bkgIdNumber" required placeholder="e.g. 199012345678 / N1234567" />
-            </div>
+            <div class="field"><label>Renter Full Name *</label><input type="text" id="bkgCustomer" required placeholder="Full name" /></div>
+            <div class="field"><label>Contact Number (Sri Lanka WhatsApp) *</label><input type="text" id="bkgPhone" required placeholder="e.g. 0771234567" /></div>
+            <div class="field"><label>Driver's License No *</label><input type="text" id="bkgLicense" required placeholder="Valid license number" /></div>
+            <div class="field"><label>ID Number (NIC / Passport) *</label><input type="text" id="bkgIdNumber" required placeholder="e.g. 199012345678" /></div>
             <div class="field">
               <label>Agreement Language</label>
               <select id="bkgLang" onchange="syncFormLangToPreview()">
-                <option value="English">English</option>
-                <option value="Sinhala">Sinhala (සිංහල)</option>
-                <option value="Tamil">Tamil (தமிழ்)</option>
-                <option value="Malayalam">Malayalam (മലയാളം)</option>
+                <option value="English">English</option><option value="Sinhala">Sinhala (සිංහල)</option><option value="Tamil">Tamil (தமிழ்)</option><option value="Malayalam">Malayalam (മലയാളം)</option>
               </select>
             </div>
           </div>
 
-          <div class="form-subhead">2. Vehicle Details (Auto-filled &amp; Editable)</div>
+          <div class="form-subhead">2. Vehicle Details</div>
           <div class="form-grid">
-            <div class="field">
-              <label>Select Available Vehicle *</label>
-              <select id="bkgVehicle" required onchange="onBookingVehicleChange()"></select>
-            </div>
-            <div class="field">
-              <label>Year &amp; Color *</label>
-              <input type="text" id="bkgYearColor" required placeholder="e.g. 2024, White" />
-            </div>
+            <div class="field"><label>Select Available Vehicle *</label><select id="bkgVehicle" required onchange="onBookingVehicleChange()"></select></div>
+            <div class="field"><label>Year &amp; Color *</label><input type="text" id="bkgYearColor" required placeholder="e.g. 2024, White" /></div>
             <div class="field">
               <label>Fuel Type *</label>
               <select id="bkgFuelType">
-                <option value="Petrol">Petrol</option>
-                <option value="Diesel">Diesel</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Electric">Electric</option>
-                <option value="CNG">CNG</option>
+                <option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option><option value="Electric">Electric</option><option value="CNG">CNG</option>
               </select>
             </div>
-            <div class="field">
-              <label>Odometer Out (KM) *</label>
-              <input type="number" id="bkgStartKm" min="0" step="any" required oninput="recalcBooking()" />
-            </div>
+            <div class="field"><label>Odometer Out (KM) *</label><input type="number" id="bkgStartKm" min="0" step="any" required oninput="recalcBooking()" /></div>
           </div>
 
           <div class="form-subhead">3. Pickup, Return, Rates &amp; Security Deposit</div>
           <div class="form-grid">
-            <div class="field">
-              <label>Pickup Date &amp; Time *</label>
-              <input type="datetime-local" id="bkgPickupDateTime" required onchange="recalcBooking()" />
-            </div>
-            <div class="field">
-              <label>Return Date &amp; Time *</label>
-              <input type="datetime-local" id="bkgReturnDateTime" required onchange="recalcBooking()" />
-            </div>
-            <div class="field">
-              <label>Daily Rate *</label>
-              <input type="number" id="bkgRate" min="0" step="any" required oninput="recalcBooking()" />
-            </div>
-            <div class="field">
-              <label>Daily KM Limit *</label>
-              <input type="number" id="bkgKmLimit" min="0" step="any" required oninput="recalcBooking()" />
-            </div>
-            <div class="field">
-              <label>Extra KM Rate (/KM) *</label>
-              <input type="number" id="bkgExtraKmRate" min="0" step="any" required oninput="recalcBooking()" />
-            </div>
-            <div class="field">
-              <label>Security Deposit (Refundable)</label>
-              <input type="number" id="bkgDeposit" min="0" step="any" value="0" oninput="recalcBooking()" />
-            </div>
+            <div class="field"><label>Pickup Date &amp; Time *</label><input type="datetime-local" id="bkgPickupDateTime" required onchange="recalcBooking()" /></div>
+            <div class="field"><label>Return Date &amp; Time *</label><input type="datetime-local" id="bkgReturnDateTime" required onchange="recalcBooking()" /></div>
+            <div class="field"><label>Daily Rate *</label><input type="number" id="bkgRate" min="0" step="any" required oninput="recalcBooking()" /></div>
+            <div class="field"><label>Daily KM Limit *</label><input type="number" id="bkgKmLimit" min="0" step="any" required oninput="recalcBooking()" /></div>
+            <div class="field"><label>Extra KM Rate (/KM) *</label><input type="number" id="bkgExtraKmRate" min="0" step="any" required oninput="recalcBooking()" /></div>
+            <div class="field"><label>Security Deposit (Refundable)</label><input type="number" id="bkgDeposit" min="0" step="any" value="0" oninput="recalcBooking()" /></div>
           </div>
 
           <div class="calc-box">
-            <div class="calc-item">
-              <span>Total Days</span>
-              <strong id="calcDays">1</strong>
-            </div>
-            <div class="calc-item">
-              <span>Total Rental Amount</span>
-              <strong id="calcTotal">0</strong>
-            </div>
-            <div class="calc-item">
-              <span>Pending Balance</span>
-              <strong id="calcPending">0</strong>
-            </div>
-            <div class="calc-item">
-              <span>Total Allowed KM</span>
-              <strong id="calcAllowedKm">0 KM</strong>
-            </div>
+            <div class="calc-item"><span>Total Days</span><strong id="calcDays">1</strong></div>
+            <div class="calc-item"><span>Total Rental Amount</span><strong id="calcTotal">0</strong></div>
+            <div class="calc-item"><span>Pending Balance</span><strong id="calcPending">0</strong></div>
+            <div class="calc-item"><span>Total Allowed KM</span><strong id="calcAllowedKm">0 KM</strong></div>
           </div>
 
           <div class="btn-row">
@@ -863,7 +466,7 @@
       </div>
     </section>
 
-    <!-- 4. BOOKED / NON-BOOKED -->
+    <!-- 4. BOOKED / AVAILABLE -->
     <section id="page-fleet-status" class="page">
       <div class="section-head">
         <div>
@@ -871,37 +474,21 @@
           <p class="section-sub">Inspect renter details, return vehicles with KM check, or book available units</p>
         </div>
       </div>
-
       <div class="grid-2">
         <div class="card">
           <h3 style="margin-bottom: 10px; font-size: 1rem;">Booked Vehicles</h3>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Vehicle</th>
-                  <th>Renter</th>
-                  <th>Odometer / Limit</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Vehicle</th><th>Renter</th><th>Odometer / Limit</th><th>Actions</th></tr></thead>
               <tbody id="bookedVehiclesBody"></tbody>
             </table>
           </div>
         </div>
-
         <div class="card">
           <h3 style="margin-bottom: 10px; font-size: 1rem;">Available (Non-Booked) Vehicles</h3>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Vehicle</th>
-                  <th>Rate / Limit</th>
-                  <th>Odometer / Fuel</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Vehicle</th><th>Rate / Limit</th><th>Odometer / Fuel</th><th>Action</th></tr></thead>
               <tbody id="availableVehiclesBody"></tbody>
             </table>
           </div>
@@ -913,8 +500,8 @@
     <section id="page-rents" class="page">
       <div class="section-head">
         <div>
-          <h1 class="section-title">Rents &amp; Pending Balances</h1>
-          <p class="section-sub">Track collected deposits/rent, pending dues, and settle balances</p>
+          <h1 class="section-title">Rents &amp; Net Cash Balance</h1>
+          <p class="section-sub">Collected deposits minus cash withdrawals and repairs</p>
         </div>
       </div>
 
@@ -924,20 +511,12 @@
           <canvas id="rentsBarChart" height="170"></canvas>
         </div>
         <div class="card">
-          <h3 style="margin-bottom: 10px; font-size: 1rem;">Rent Summary</h3>
+          <h3 style="margin-bottom: 10px; font-size: 1rem;">Cash Ledger Summary</h3>
           <div class="calc-box" style="margin-top: 0;">
-            <div class="calc-item">
-              <span>Gross Billed</span>
-              <strong id="rentGrossTotal">0</strong>
-            </div>
-            <div class="calc-item">
-              <span>Collected / Deposit</span>
-              <strong style="color: var(--success);" id="rentReceivedTotal">0</strong>
-            </div>
-            <div class="calc-item">
-              <span>Pending</span>
-              <strong style="color: var(--danger);" id="rentPendingTotal">0</strong>
-            </div>
+            <div class="calc-item"><span>Collected / Deposit</span><strong style="color: var(--success);" id="rentReceivedTotal">0</strong></div>
+            <div class="calc-item"><span>Cash Withdrawals (-)</span><strong style="color: var(--danger);" id="rentWithdrawnTotal">-0</strong></div>
+            <div class="calc-item"><span>Repair Cost (-)</span><strong style="color: #b45309;" id="rentRepairTotal">-0</strong></div>
+            <div class="calc-item"><span>Net Balance Cash</span><strong style="color: #1d4ed8;" id="rentNetBalanceTotal">0</strong></div>
           </div>
         </div>
       </div>
@@ -947,16 +526,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Booking ID</th>
-                <th>Vehicle</th>
-                <th>Customer</th>
-                <th>Total</th>
-                <th>Deposit / Paid</th>
-                <th>Pending</th>
-                <th>Status</th>
-                <th>Settle</th>
-              </tr>
+              <tr><th>Booking ID</th><th>Vehicle</th><th>Customer</th><th>Total</th><th>Deposit / Paid</th><th>Pending</th><th>Status</th><th>Settle</th></tr>
             </thead>
             <tbody id="rentsTableBody"></tbody>
           </table>
@@ -964,7 +534,58 @@
       </div>
     </section>
 
-    <!-- 6. VEHICLE REPAIR -->
+    <!-- 6. WITHDRAWALS / CASH TAKEN (-) -->
+    <section id="page-withdrawals" class="page">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Cash Withdrawals / Expenses (-)</h1>
+          <p class="section-sub">Record who took money, how much, and for what purpose — automatically deducted from balance</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <form id="withdrawalForm" onsubmit="handleAddWithdrawal(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>Date *</label>
+              <input type="date" id="wdDate" required />
+            </div>
+            <div class="field">
+              <label>Taken By (Person Name) *</label>
+              <input type="text" id="wdPerson" required placeholder="e.g. NPD / Staff Name" />
+            </div>
+            <div class="field">
+              <label>Amount Taken *</label>
+              <input type="number" id="wdAmount" min="0.01" step="any" required placeholder="5000" />
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label>Purpose / Reason *</label>
+              <input type="text" id="wdPurpose" required placeholder="e.g. Fuel top-up, office tea, personal advance" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-danger" id="btnAddWithdrawal">Deduct Amount (-)</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size: 1rem;">Withdrawal History</h3>
+          <div style="font-size:0.9rem;font-weight:800;color:#1d4ed8;" id="wdBalanceBanner">Available Balance: 0</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Date</th><th>Taken By</th><th>Purpose</th><th>Amount (-)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="withdrawalsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VEHICLE REPAIR -->
     <section id="page-repairs" class="page">
       <div class="section-head">
         <div>
@@ -976,26 +597,12 @@
       <div class="card" style="margin-bottom: 18px;">
         <form id="repairForm" onsubmit="handleAddRepair(event)">
           <div class="form-grid">
-            <div class="field">
-              <label>Select Vehicle *</label>
-              <select id="repVehicle" required></select>
-            </div>
-            <div class="field">
-              <label>Repair Date *</label>
-              <input type="date" id="repDate" required />
-            </div>
-            <div class="field">
-              <label>Cost *</label>
-              <input type="number" id="repCost" min="0" step="any" required placeholder="5000" />
-            </div>
-            <div class="field" style="grid-column: span 2;">
-              <label>Repair Remarks *</label>
-              <input type="text" id="repRemarks" required placeholder="e.g. Brake pad replacement, oil change" />
-            </div>
+            <div class="field"><label>Select Vehicle *</label><select id="repVehicle" required></select></div>
+            <div class="field"><label>Repair Date *</label><input type="date" id="repDate" required /></div>
+            <div class="field"><label>Cost *</label><input type="number" id="repCost" min="0" step="any" required placeholder="5000" /></div>
+            <div class="field" style="grid-column: span 2;"><label>Repair Remarks *</label><input type="text" id="repRemarks" required placeholder="e.g. Brake pad replacement, oil change" /></div>
           </div>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" id="btnAddRepair">Save Repair</button>
-          </div>
+          <div class="btn-row"><button type="submit" class="btn btn-primary" id="btnAddRepair">Save Repair</button></div>
         </form>
       </div>
 
@@ -1003,22 +610,14 @@
         <h3 style="margin-bottom: 10px; font-size: 1rem;">Repair Entries</h3>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Date</th>
-                <th>Vehicle</th>
-                <th>Remarks</th>
-                <th>Cost</th>
-              </tr>
-            </thead>
+            <thead><tr><th>ID</th><th>Date</th><th>Vehicle</th><th>Remarks</th><th>Cost</th></tr></thead>
             <tbody id="repairsTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 7. VEHICLE HISTORY -->
+    <!-- 8. VEHICLE HISTORY -->
     <section id="page-history" class="page">
       <div class="section-head">
         <div>
@@ -1026,29 +625,18 @@
           <p class="section-sub">Total rent collected, total repair cost, and net balance per vehicle</p>
         </div>
       </div>
-
       <div class="card">
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Vehicle</th>
-                <th>Reg No</th>
-                <th>Bookings</th>
-                <th>Total Rent Collected</th>
-                <th>Total Repair Cost</th>
-                <th>Net (Rent - Repair)</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Vehicle</th><th>Reg No</th><th>Bookings</th><th>Total Rent Collected</th><th>Total Repair Cost</th><th>Net (Rent - Repair)</th></tr></thead>
             <tbody id="vehicleHistoryBody"></tbody>
           </table>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- SUBMIT SUCCESS POPUP -->
+  <!-- MODALS -->
   <div class="modal-backdrop" id="successModal">
     <div class="modal" style="max-width: 500px;">
       <div class="modal-head">
@@ -1060,7 +648,6 @@
     </div>
   </div>
 
-  <!-- BOOKED DETAILS MODAL -->
   <div class="modal-backdrop" id="detailsModal">
     <div class="modal" style="max-width: 540px;">
       <div class="modal-head">
@@ -1071,7 +658,6 @@
     </div>
   </div>
 
-  <!-- RETURN VEHICLE & KM MODAL -->
   <div class="modal-backdrop" id="returnModal">
     <div class="modal" style="max-width: 540px;">
       <div class="modal-head">
@@ -1082,59 +668,35 @@
         <input type="hidden" id="retBookingId" />
         <div id="retSummary" style="background: #f8fafc; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.86rem;"></div>
         <div class="form-grid">
-          <div class="field">
-            <label>Return Odometer (KM) *</label>
-            <input type="number" id="retEndKm" min="0" step="any" required oninput="recalcReturnKm()" />
-          </div>
-          <div class="field">
-            <label>Total Paid / Deposit Amount</label>
-            <input type="number" id="retPaidAmount" min="0" step="any" oninput="recalcReturnKm()" />
-          </div>
+          <div class="field"><label>Return Odometer (KM) *</label><input type="number" id="retEndKm" min="0" step="any" required oninput="recalcReturnKm()" /></div>
+          <div class="field"><label>Total Paid / Deposit Amount</label><input type="number" id="retPaidAmount" min="0" step="any" oninput="recalcReturnKm()" /></div>
         </div>
         <div id="retKmAlert"></div>
         <div class="calc-box">
-          <div class="calc-item">
-            <span>Driven KM</span>
-            <strong id="retDrivenKm">0 KM</strong>
-          </div>
-          <div class="calc-item">
-            <span>Extra KM</span>
-            <strong id="retExtraKm">0 KM</strong>
-          </div>
-          <div class="calc-item">
-            <span>Extra KM Charge</span>
-            <strong id="retExtraCharge">0</strong>
-          </div>
-          <div class="calc-item">
-            <span>Final Total</span>
-            <strong id="retFinalTotal">0</strong>
-          </div>
+          <div class="calc-item"><span>Driven KM</span><strong id="retDrivenKm">0 KM</strong></div>
+          <div class="calc-item"><span>Extra KM</span><strong id="retExtraKm">0 KM</strong></div>
+          <div class="calc-item"><span>Extra KM Charge</span><strong id="retExtraCharge">0</strong></div>
+          <div class="calc-item"><span>Final Total</span><strong id="retFinalTotal">0</strong></div>
         </div>
-        <div class="btn-row">
-          <button type="submit" class="btn btn-success" id="btnConfirmReturn">Complete Return</button>
-        </div>
+        <div class="btn-row"><button type="submit" class="btn btn-success" id="btnConfirmReturn">Complete Return</button></div>
       </form>
     </div>
   </div>
 
-  <!-- 1-PAGE AGREEMENT MODAL -->
   <div class="modal-backdrop" id="agreementModal">
     <div class="modal">
       <div class="modal-head no-print">
-        <div class="modal-title">NPD Vehicle Rental Agreement (1-Page PDF)</div>
+        <div class="modal-title">A One Magic Rent A car — Rental Agreement (1-Page PDF)</div>
         <div style="display:flex;gap:8px;align-items:center;">
           <select id="agrModalLangSwitch" onchange="switchAgreementLanguage(this.value)" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.82rem;font-weight:600;">
-            <option value="English">English</option>
-            <option value="Sinhala">Sinhala (සිංහල)</option>
-            <option value="Tamil">Tamil (தமிழ்)</option>
-            <option value="Malayalam">Malayalam (മലയാളം)</option>
+            <option value="English">English</option><option value="Sinhala">Sinhala (සිංහල)</option><option value="Tamil">Tamil (தமிழ்)</option><option value="Malayalam">Malayalam (മലയാളം)</option>
           </select>
           <button class="close-x" onclick="closeModal('agreementModal')">&times;</button>
         </div>
       </div>
       <div id="agreementSheetContainer"></div>
       <div class="btn-row no-print">
-        <button type="button" class="btn btn-primary" id="btnDownloadPdf" onclick="downloadAgreementPdf()">Download PDF (1 Page)</button>
+        <button type="button" class="btn btn-primary" onclick="downloadAgreementPdf()">Download PDF (1 Page)</button>
         <button type="button" class="btn btn-outline" onclick="window.print()">Print</button>
         <button type="button" class="btn btn-success" id="btnAgreementWa">Send WhatsApp Message</button>
       </div>
@@ -1143,221 +705,75 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwFyv-hpoIUUdMginLOosLMI16AiGTgBNUejm4anwggw6g4MCbSCDV93DwsynXesvB/exec";
+    const LOCAL_WD_KEY = "aonemagic_withdrawals_v1";
 
-    let state = {
-      vehicles: [],
-      bookings: [],
-      repairs: []
-    };
-
-    let homeChart = null;
-    let rentsChart = null;
-    let activeReturnBooking = null;
+    let state = { vehicles: [], bookings: [], repairs: [], withdrawals: [] };
+    let homeChart = null, rentsChart = null, activeReturnBooking = null;
 
     const AGREEMENT_I18N = {
       English: {
-        langClass: "lang-english",
-        title: "NPD VEHICLE RENTAL AGREEMENT",
-        sub: "NPD DriveEase Fleet Management",
-        ref: "Agreement Ref",
-        renter: "Renter",
-        license: "License No",
-        idNo: "ID Number",
-        secVeh: "Vehicle Details",
-        makeModel: "Make & Model",
-        yearColor: "Year & Color",
-        regNo: "Registration Number",
-        odoOut: "Odometer Out",
-        fuelType: "Fuel Type",
-        secPeriod: "Rental Period & Rates",
-        pickupDt: "Pickup Date & Time",
-        returnDt: "Return Date & Time",
-        rate: "Rental Rate",
-        perDay: "/ Day",
-        total: "Total",
-        mileage: "Mileage Allowance",
-        excess: "Excess",
-        deposit: "Security Deposit",
-        refundable: "(Refundable upon satisfactory return)",
-        c1Title: "1. Authorized Drivers",
-        c1Body: "The vehicle may only be operated by the Renter and approved additional drivers listed on this agreement. All drivers must meet the minimum age requirement (18 years old) and hold a valid, recognized driver’s license.",
-        c2Title: "2. Vehicle Condition & Return",
-        c2Body: "The Renter acknowledges receiving the vehicle in clean, safe, and roadworthy condition. The Renter agrees to return the vehicle at the agreed date, time, and location in the same condition, subject to normal wear and tear. Late returns may incur additional hourly or daily charges.",
-        c3Title: "3. Prohibited Uses",
-        c3List: [
-          "For illegal purposes such as drug illegal dealing, kidnapping, racing, off-road driving, or towing.",
-          "While the driver is under the influence of alcohol, narcotics, or any impairing medication."
-        ],
-        c4Title: "4. Termination",
-        c4Body: "The Lessor reserves the right to terminate this agreement and repossess the vehicle without notice if the Renter breaches any terms of this agreement.",
-        c5Title: "5. Insurance & Liability",
-        c5List: [
-          "Basic third-party liability insurance is included as required by law.",
-          "In the event of damage, theft, or loss, the Renter is responsible for the insurance deductible/excess, unless optional Collision Damage Waiver (CDW) is purchased.",
-          "Insurance coverage is void if damage occurs due to a breach of these Terms and Conditions, reckless driving, or unauthorized drivers."
-        ],
-        c6Title: "6. Traffic Fines, Tolls, and Violations",
-        c6Body: "The Renter is fully responsible for all traffic violations, parking tickets, speed camera fines, and road tolls incurred during the rental period, plus any applicable administrative processing fees.",
-        c7Title: "7. Accidents, Theft, and Breakdowns",
-        c7Body: "In the event of an accident, theft, or mechanical failure, the Renter must immediately notify the Lessor and report the incident to the local police to obtain an official police report. Repairs must not be carried out without the Lessor’s prior approval.",
-        pendingBal: "Pending Balance",
-        allowedKm: "Total Allowed KM",
-        agreeLine: "I have read and agree to all terms above.",
-        renterSig: "Renter Signature",
-        lessorSig: "Lessor / Authorized Signature"
+        title: "A ONE MAGIC RENT A CAR — RENTAL AGREEMENT", sub: "A One Magic Rent A car Fleet Management",
+        ref: "Agreement Ref", renter: "Renter", license: "License No", idNo: "ID Number",
+        secVeh: "Vehicle Details", makeModel: "Make & Model", yearColor: "Year & Color", regNo: "Registration Number", odoOut: "Odometer Out", fuelType: "Fuel Type",
+        secPeriod: "Rental Period & Rates", pickupDt: "Pickup Date & Time", returnDt: "Return Date & Time", rate: "Rental Rate", perDay: "/ Day", total: "Total",
+        mileage: "Mileage Allowance", excess: "Excess", deposit: "Security Deposit", refundable: "(Refundable upon satisfactory return)",
+        c1Title: "1. Authorized Drivers", c1Body: "The vehicle may only be operated by the Renter and approved additional drivers listed on this agreement (minimum age 18, valid license).",
+        c2Title: "2. Vehicle Condition & Return", c2Body: "The Renter acknowledges receiving the vehicle in clean, roadworthy condition and agrees to return it on time in the same condition.",
+        c3Title: "3. Prohibited Uses", c3List: ["No illegal use, racing, off-road driving, or towing.", "No driving under the influence of alcohol or drugs."],
+        c4Title: "4. Termination", c4Body: "The Lessor may terminate and repossess the vehicle without notice upon breach of terms.",
+        c5Title: "5. Insurance & Liability", c5List: ["Basic third-party liability included.", "Renter is liable for deductible/excess unless CDW is purchased.", "Breach or unauthorized drivers void coverage."],
+        c6Title: "6. Traffic Fines & Tolls", c6Body: "All fines, parking tickets, speed camera penalties, and tolls are payable by the Renter.",
+        c7Title: "7. Accidents & Breakdowns", c7Body: "Notify Lessor immediately and obtain a police report. No repairs without prior approval.",
+        pendingBal: "Pending Balance", allowedKm: "Total Allowed KM", agreeLine: "I have read and agree to all terms above.",
+        renterSig: "Renter Signature", lessorSig: "Lessor / Authorized Signature"
       },
       Sinhala: {
-        langClass: "lang-sinhala",
-        title: "NPD වාහන කුලී ගිවිසුම",
-        sub: "NPD DriveEase Fleet Management",
-        ref: "ගිවිසුම් අංකය",
-        renter: "කුලීකරු",
-        license: "බලපත්‍ර අංකය",
-        idNo: "හැඳුනුම්පත් අංකය (ID)",
-        secVeh: "වාහන විස්තර",
-        makeModel: "වාහන වර්ගය සහ මාදිලිය",
-        yearColor: "වර්ෂය සහ වර්ණය",
-        regNo: "ලියාපදිංචි අංකය",
-        odoOut: "ආරම්භක කිලෝමීටර (Out)",
-        fuelType: "ඉන්ධන වර්ගය",
-        secPeriod: "කුලී කාලය සහ ගාස්තු",
-        pickupDt: "ලබාගන්නා දිනය සහ වේලාව",
-        returnDt: "ආපසු භාරදෙන දිනය සහ වේලාව",
-        rate: "දෛනික ගාස්තුව",
-        perDay: "/ දිනකට",
-        total: "මුළු එකතුව",
-        mileage: "කිලෝමීටර සීමාව",
-        excess: "අමතර ගාස්තුව",
-        deposit: "ආරක්ෂක තැන්පතුව",
-        refundable: "(නිසි පරිදි භාරදුන් පසු ආපසු ගෙවනු ලැබේ)",
-        c1Title: "1. අනුමත රියදුරන්",
-        c1Body: "මෙම ගිවිසුමේ සඳහන් කුලීකරුට සහ අනුමත අතිරේක රියදුරන්ට පමණක් වාහනය පැදවිය හැක. සියලුම රියදුරන් අවම වයස් සීමාව (අවුරුදු 18) සපුරා තිබිය යුතු අතර වලංගු රියදුරු බලපත්‍රයක් තිබිය යුතුය.",
-        c2Title: "2. වාහනයේ තත්ත්වය සහ ආපසු භාරදීම",
-        c2Body: "වාහනය පිරිසිදු, ආරක්ෂිත සහ ධාවනයට සුදුසු තත්ත්වයෙන් ලබාගත් බව කුලීකරු පිළිගනී. එකඟ වූ දිනය, වේලාව සහ ස්ථානයේදී එම තත්ත්වයෙන්ම වාහනය ආපසු භාරදීමට කුලීකරු එකඟ වේ. ප්‍රමාද වී භාරදීම සඳහා අමතර ගාස්තු අය කෙරේ.",
-        c3Title: "3. තහනම් භාවිතයන්",
-        c3List: [
-          "මත්ද්‍රව්‍ය ජාවාරම්, පැහැරගැනීම්, රේස් පැදීම, මාර්ගයෙන් පිටත ධාවනය හෝ වෙනත් වාහන ඇදගෙන යාම වැනි නීතිවිරෝධී කටයුතු සඳහා භාවිතා නොකළ යුතුය.",
-          "මත්පැන්, මත්ද්‍රව්‍ය හෝ රිය පැදවීමට බාධා කරන ඖෂධ භාවිතා කර සිටින විට වාහනය නොපැදවිය යුතුය."
-        ],
-        c4Title: "4. ගිවිසුම අවසන් කිරීම",
-        c4Body: "කුලීකරු මෙම ගිවිසුමේ කිසියම් කොන්දේසියක් කඩ කළහොත් පූර්ව දැනුම්දීමකින් තොරව ගිවිසුම අවලංගු කර වාහනය ආපසු ලබා ගැනීමට හිමිකරුට අයිතිය ඇත.",
-        c5Title: "5. රක්ෂණය සහ වගකීම්",
-        c5List: [
-          "නීතියෙන් නියම කර ඇති පරිදි මූලික තෙවන පාර්ශවීය රක්ෂණ ආවරණය ඇතුළත් වේ.",
-          "හානියක්, සොරකමක් හෝ අලාභයක් සිදුවුවහොත් CDW ආවරණය ලබාගෙන නොමැති නම් රක්ෂණ අඩුකිරීම්/අතිරික්ත මුදල සඳහා කුලීකරු වගකිව යුතුය.",
-          "කොන්දේසි කඩ කිරීම, නොසැලකිලිමත් රිය පැදවීම හෝ අනවසර රියදුරන් නිසා හානි සිදුවුවහොත් රක්ෂණ ආවරණය අවලංගු වේ."
-        ],
-        c6Title: "6. රථවාහන දඩ සහ මාර්ග ගාස්තු",
-        c6Body: "කුලී කාලය තුළ සිදුවන සියලුම රථවාහන වැරදි, වාහන නැවැත්වීමේ දඩ, වේග සීමා දඩ සහ අධිවේගී මාර්ග ගාස්තු සඳහා කුලීකරු සම්පූර්ණයෙන්ම වගකිව යුතුය.",
-        c7Title: "7. හදිසි අනතුරු, සොරකම් සහ කාර්මික දෝෂ",
-        c7Body: "අනතුරක්, සොරකමක් හෝ කාර්මික දෝෂයක් සිදුවුවහොත් වහාම හිමිකරුට දැනුම් දී පොලිස් වාර්තාවක් ලබා ගත යුතුය. හිමිකරුගේ පූර්ව අනුමැතියකින් තොරව අලුත්වැඩියා නොකළ යුතුය.",
-        pendingBal: "ගෙවීමට ඇති ශේෂය",
-        allowedKm: "අනුමත මුළු KM",
-        agreeLine: "ඉහත සියලු කොන්දේසි කියවා එකඟ වෙමි.",
-        renterSig: "කුලීකරුගේ අත්සන",
-        lessorSig: "හිමිකරුගේ / බලයලත් අත්සන"
+        title: "A ONE MAGIC RENT A CAR — වාහන කුලී ගිවිසුම", sub: "A One Magic Rent A car Fleet Management",
+        ref: "ගිවිසුම් අංකය", renter: "කුලීකරු", license: "බලපත්‍ර අංකය", idNo: "හැඳුනුම්පත් අංකය",
+        secVeh: "වාහන විස්තර", makeModel: "වාහන වර්ගය සහ මාදිලිය", yearColor: "වර්ෂය සහ වර්ණය", regNo: "ලියාපදිංචි අංකය", odoOut: "ආරම්භක KM", fuelType: "ඉන්ධන වර්ගය",
+        secPeriod: "කුලී කාලය සහ ගාස්තු", pickupDt: "ලබාගන්නා දිනය/වේලාව", returnDt: "භාරදෙන දිනය/වේලාව", rate: "දෛනික ගාස්තුව", perDay: "/ දිනකට", total: "මුළු එකතුව",
+        mileage: "KM සීමාව", excess: "අමතර ගාස්තුව", deposit: "ආරක්ෂක තැන්පතුව", refundable: "(නිසි පරිදි භාරදුන් පසු ආපසු ගෙවනු ලැබේ)",
+        c1Title: "1. අනුමත රියදුරන්", c1Body: "ගිවිසුමේ සඳහන් අයට පමණක් වාහනය පැදවිය හැක (අවම වයස 18, වලංගු බලපත්‍රය).",
+        c2Title: "2. තත්ත්වය සහ ආපසු භාරදීම", c2Body: "වාහනය නිසි තත්ත්වයෙන් ලබාගත් බවට එකඟ වන අතර නියමිත වේලාවට භාරදිය යුතුය.",
+        c3Title: "3. තහනම් භාවිතයන්", c3List: ["නීතිවිරෝධී කටයුතු හෝ රේස් පැදීම තහනම්.", "මත්පැන් හෝ මත්ද්‍රව්‍ය භාවිතා කර ධාවනය තහනම්."],
+        c4Title: "4. අවසන් කිරීම", c4Body: "කොන්දේසි කඩ කළහොත් පූර්ව දැනුම්දීමකින් තොරව වාහනය ආපසු ලබා ගත හැක.",
+        c5Title: "5. රක්ෂණය", c5List: ["මූලික තෙවන පාර්ශවීය රක්ෂණය ඇතුළත්ය.", "CDW නොමැති නම් අතිරික්ත මුදලට කුලීකරු වගකිව යුතුය.", "කොන්දේසි කඩ කළහොත් ආවරණය අවලංගු වේ."],
+        c6Title: "6. දඩ සහ ගාස්තු", c6Body: "සියලුම රථවාහන දඩ සහ මාර්ග ගාස්තු කුලීකරු ගෙවිය යුතුය.",
+        c7Title: "7. අනතුරු", c7Body: "වහාම දැනුම් දී පොලිස් වාර්තාවක් ලබා ගන්න. අනුමැතියකින් තොරව අලුත්වැඩියා නොකරන්න.",
+        pendingBal: "ගෙවීමට ඇති ශේෂය", allowedKm: "අනුමත මුළු KM", agreeLine: "සියලු කොන්දේසි කියවා එකඟ වෙමි.",
+        renterSig: "කුලීකරුගේ අත්සන", lessorSig: "හිමිකරුගේ අත්සන"
       },
       Tamil: {
-        langClass: "lang-tamil",
-        title: "NPD வாகன வாடகை ஒப்பந்தம்",
-        sub: "NPD DriveEase Fleet Management",
-        ref: "ஒப்பந்த எண்",
-        renter: "வாடகைதாரர்",
-        license: "உரிமம் எண்",
-        idNo: "அடையாள எண் (ID)",
-        secVeh: "வாகன விவரங்கள்",
-        makeModel: "வாகன வகை & மாடல்",
-        yearColor: "ஆண்டு & நிறம்",
-        regNo: "பதிவு எண்",
-        odoOut: "ஆரம்ப கிலோமீட்டர் (Out)",
-        fuelType: "எரிபொருள் வகை",
-        secPeriod: "வாடகை காலம் & கட்டணங்கள்",
-        pickupDt: "எடுக்கும் தேதி & நேரம்",
-        returnDt: "திரும்ப ஒப்படைக்கும் தேதி & நேரம்",
-        rate: "தினசரி வாடகை",
-        perDay: "/ நாள்",
-        total: "மொத்த தொகை",
-        mileage: "கிலோமீட்டர் வரம்பு",
-        excess: "கூடுதல் கட்டணம்",
-        deposit: "பாதுகாப்பு வைப்புத்தொகை",
-        refundable: "(நல்ல நிலையில் ஒப்படைக்கப்பட்ட பின் திருப்பித் தரப்படும்)",
-        c1Title: "1. அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள்",
-        c1Body: "இந்த ஒப்பந்தத்தில் குறிப்பிடப்பட்டுள்ள வாடகைதாரர் மற்றும் அங்கீகரிக்கப்பட்ட கூடுதல் ஓட்டுநர்கள் மட்டுமே வாகனத்தை இயக்க வேண்டும். அனைத்து ஓட்டுநர்களும் குறைந்தபட்சம் 18 வயது பூர்த்தியடைந்தவராகவும் செல்லுபடியாகும் ஓட்டுநர் உரிமம் பெற்றவராகவும் இருக்க வேண்டும்.",
-        c2Title: "2. வாகன நிலை மற்றும் திரும்ப ஒப்படைத்தல்",
-        c2Body: "வாகனத்தை சுத்தமான, பாதுகாப்பான மற்றும் இயக்கக்கூடிய நிலையில் பெற்றுக்கொண்டதாக வாடகைதாரர் ஒப்புக்கொள்கிறார். ஒப்புக்கொள்ளப்பட்ட தேதி, நேரம் மற்றும் இடத்தில் அதே நிலையில் வாகனத்தை ஒப்படைக்க வேண்டும். தாமதமாக ஒப்படைத்தால் கூடுதல் கட்டணம் வசூலிக்கப்படும்.",
-        c3Title: "3. தடைசெய்யப்பட்ட பயன்பாடுகள்",
-        c3List: [
-          "போதைப்பொருள் கடத்தல், கடத்தல், பந்தயம், சாலைக்கு வெளியே ஓட்டுதல் அல்லது இழுத்துச் செல்லுதல் போன்ற சட்டவிரோத செயல்களுக்குப் பயன்படுத்தக்கூடாது.",
-          "மதுபானம், போதைப்பொருள் அல்லது மயக்கம் தரும் மருந்துகளின் தாக்கத்தில் வாகனத்தை இயக்கக்கூடாது."
-        ],
-        c4Title: "4. ஒப்பந்தத்தை ரத்து செய்தல்",
-        c4Body: "வாடகைதாரர் இந்த ஒப்பந்தத்தின் எந்தவொரு விதியையும் மீறினால், முன்னறிவிப்பின்றி ஒப்பந்தத்தை ரத்து செய்து வாகனத்தை திரும்பப் பெறும் உரிமை உரிமையாளருக்கு உண்டு.",
-        c5Title: "5. காப்பீடு மற்றும் பொறுப்பு",
-        c5List: [
-          "சட்டப்படி தேவையான அடிப்படை மூன்றாம் தரப்பு காப்பீடு இதில் அடங்கும்.",
-          "சேதம், திருட்டு அல்லது இழப்பு ஏற்பட்டால், விருப்பமான CDW வாங்கப்படாவிட்டால் காப்பீட்டு கழிவுத் தொகைக்கு வாடகைதாரரே பொறுப்பாவார்.",
-          "விதிமீறல், கவனக்குறைவான ஓட்டுதல் அல்லது அங்கீகரிக்கப்படாத ஓட்டுநர்களால் சேதம் ஏற்பட்டால் காப்பீடு செல்லாது."
-        ],
-        c6Title: "6. போக்குவரத்து அபராதங்கள் மற்றும் சுங்கக் கட்டணங்கள்",
-        c6Body: "வாடகை காலத்தில் ஏற்படும் அனைத்து போக்குவரத்து விதிமீறல்கள், பார்க்கிங் அபராதங்கள், வேகக் கேமரா அபராதங்கள் மற்றும் சாலை சுங்கக் கட்டணங்களுக்கு வாடகைதாரரே முழுப் பொறுப்பாவார்.",
-        c7Title: "7. விபத்துகள், திருட்டு மற்றும் பழுதுகள்",
-        c7Body: "விபத்து, திருட்டு அல்லது இயந்திரக் கோளாறு ஏற்பட்டால் உடனடியாக உரிமையாளருக்குத் தெரிவித்து காவல்துறை அறிக்கை பெற வேண்டும். உரிமையாளரின் முன் அனுமதியின்றி பழுதுபார்க்கக் கூடாது.",
-        pendingBal: "நிலுவைத் தொகை",
-        allowedKm: "அனுமதிக்கப்பட்ட மொத்த KM",
-        agreeLine: "மேற்கண்ட அனைத்து விதிமுறைகளையும் படித்து ஒப்புக்கொள்கிறேன்.",
-        renterSig: "வாடகைதாரர் கையொப்பம்",
-        lessorSig: "உரிமையாளர் / அங்கீகரிக்கப்பட்ட கையொப்பம்"
+        title: "A ONE MAGIC RENT A CAR — வாகன வாடகை ஒப்பந்தம்", sub: "A One Magic Rent A car Fleet Management",
+        ref: "ஒப்பந்த எண்", renter: "வாடகைதாரர்", license: "உரிமம் எண்", idNo: "அடையாள எண்",
+        secVeh: "வாகன விவரங்கள்", makeModel: "வகை & மாடல்", yearColor: "ஆண்டு & நிறம்", regNo: "பதிவு எண்", odoOut: "ஆரம்ப KM", fuelType: "எரிபொருள்",
+        secPeriod: "காலம் & கட்டணங்கள்", pickupDt: "எடுக்கும் தேதி/நேரம்", returnDt: "திரும்பும் தேதி/நேரம்", rate: "தினசரி வாடகை", perDay: "/ நாள்", total: "மொத்தம்",
+        mileage: "KM வரம்பு", excess: "கூடுதல் கட்டணம்", deposit: "வைப்புத்தொகை", refundable: "(நல்ல நிலையில் ஒப்படைக்கப்பட்ட பின் திருப்பித் தரப்படும்)",
+        c1Title: "1. அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள்", c1Body: "ஒப்பந்தத்தில் உள்ளவர்கள் மட்டுமே இயக்க வேண்டும் (குறைந்தபட்சம் 18 வயது, உரிமம் அவசியம்).",
+        c2Title: "2. நிலை & ஒப்படைப்பு", c2Body: "நல்ல நிலையில் பெற்ற வாகனத்தை குறிப்பிட்ட நேரத்தில் அதே நிலையில் ஒப்படைக்க வேண்டும்.",
+        c3Title: "3. தடைசெய்யப்பட்டவை", c3List: ["சட்டவிரோத செயல்கள் அல்லது பந்தயம் கூடாது.", "மது அல்லது போதைப்பொருள் தாக்கத்தில் ஓட்டக் கூடாது."],
+        c4Title: "4. ரத்து செய்தல்", c4Body: "விதிமீறல் ஏற்பட்டால் அறிவிப்பின்றி வாகனத்தை திரும்பப் பெறலாம்.",
+        c5Title: "5. காப்பீடு", c5List: ["அடிப்படை மூன்றாம் தரப்பு காப்பீடு உண்டு.", "CDW இல்லையெனில் கழிவுத் தொகைக்கு வாடகைதாரர் பொறுப்பு.", "விதிமீறலில் காப்பீடு செல்லாது."],
+        c6Title: "6. அபராதங்கள்", c6Body: "அனைத்து போக்குவரத்து அபராதங்கள் மற்றும் கட்டணங்கள் வாடகைதாரருடையது.",
+        c7Title: "7. விபத்துகள்", c7Body: "உடனடியாக தெரிவித்து காவல்துறை அறிக்கை பெறவும். அனுமதியின்றி பழுதுபார்க்க வேண்டாம்.",
+        pendingBal: "நிலுவைத் தொகை", allowedKm: "அனுமதிக்கப்பட்ட KM", agreeLine: "விதிமுறைகளை படித்து ஒப்புக்கொள்கிறேன்.",
+        renterSig: "வாடகைதாரர் கையொப்பம்", lessorSig: "உரிமையாளர் கையொப்பம்"
       },
       Malayalam: {
-        langClass: "lang-malayalam",
-        title: "NPD വാഹന വാടക കരാർ",
-        sub: "NPD DriveEase Fleet Management",
-        ref: "കരാർ നമ്പർ",
-        renter: "വാടകക്കാരൻ",
-        license: "ലൈസൻസ് നമ്പർ",
-        idNo: "ഐഡി നമ്പർ (ID)",
-        secVeh: "വാഹന വിവരങ്ങൾ",
-        makeModel: "വാഹന മോഡൽ",
-        yearColor: "വർഷവും നിറവും",
-        regNo: "രജിസ്ട്രേഷൻ നമ്പർ",
-        odoOut: "ആരംഭ കിലോമീറ്റർ (Out)",
-        fuelType: "ഇന്ധന തരം",
-        secPeriod: "വാടക കാലയളവും നിരക്കുകളും",
-        pickupDt: "വാഹനം എടുക്കുന്ന തീയതി & സമയം",
-        returnDt: "തിരികെ നൽകുന്ന തീയതി & സമയം",
-        rate: "ദിവസ വാടക",
-        perDay: "/ ദിവസം",
-        total: "ആകെ തുക",
-        mileage: "കിലോമീറ്റർ പരിധി",
-        excess: "അധിക നിരക്ക്",
-        deposit: "സെക്യൂരിറ്റി ഡെപ്പോസിറ്റ്",
-        refundable: "(തൃപ്തികരമായി തിരികെ നൽകുമ്പോൾ മടക്കി നൽകും)",
-        c1Title: "1. അംഗീകൃത ഡ്രൈവർമാർ",
-        c1Body: "ഈ കരാറിൽ രേഖപ്പെടുത്തിയിട്ടുള്ള വാടകക്കാരനും അംഗീകൃത അധിക ഡ്രൈവർമാർക്കും മാത്രമേ വാഹനം ഓടിക്കാൻ അനുവാദമുള്ളൂ. എല്ലാ ഡ്രൈവർമാർക്കും കുറഞ്ഞത് 18 വയസ്സ് പ്രായവും സാധുവായ ഡ്രൈവിംഗ് ലൈസൻസും ഉണ്ടായിരിക്കണം.",
-        c2Title: "2. വാഹനത്തിന്റെ അവസ്ഥയും തിരികെ നൽകലും",
-        c2Body: "വാഹനം വൃത്തിയുള്ളതും സുരക്ഷിതവും യാത്രായോഗ്യവുമായ അവസ്ഥയിലാണ് കൈപ്പറ്റിയതെന്ന് വാടകക്കാരൻ സമ്മതിക്കുന്നു. നിശ്ചയിച്ച തീയതിയിലും സമയത്തും സ്ഥലത്തും അതേ അവസ്ഥയിൽ വാഹനം തിരികെ നൽകേണ്ടതാണ്. വൈകി തിരികെ നൽകിയാൽ അധിക ചാർജ് ഈടാക്കുന്നതാണ്.",
-        c3Title: "3. നിരോധിത ഉപയോഗങ്ങൾ",
-        c3List: [
-          "മയക്കുമരുന്ന് കടത്ത്, തട്ടിക്കൊണ്ടുപോകൽ, റേസിംഗ്, ഓഫ്-റോഡ് ഡ്രൈവിംഗ്, ടോവിംഗ് തുടങ്ങിയ നിയമവിരുദ്ധ ആവശ്യങ്ങൾക്ക് വാഹനം ഉപയോഗിക്കാൻ പാടില്ല.",
-          "മദ്യം, ലഹരിവസ്തുക്കൾ, അല്ലെങ്കിൽ ഡ്രൈവിംഗിനെ ബാധിക്കുന്ന മരുന്നുകൾ എന്നിവ ഉപയോഗിച്ച് വാഹനം ഓടിക്കാൻ പാടില്ല."
-        ],
-        c4Title: "4. കരാർ റദ്ദാക്കൽ",
-        c4Body: "വാടകക്കാരൻ ഈ കരാറിലെ ഏതെങ്കിലും വ്യവസ്ഥകൾ ലംഘിച്ചാൽ മുൻകൂർ അറിയിപ്പ് കൂടാതെ കരാർ റദ്ദാക്കാനും വാഹനം തിരികെ എടുക്കാനും ഉടമയ്ക്ക് അവകാശമുണ്ടായിരിക്കും.",
-        c5Title: "5. ഇൻഷുറൻസും ബാധ്യതയും",
-        c5List: [
-          "നിയമപ്രകാരമുള്ള അടിസ്ഥാന തേർഡ്-പാർട്ടി ഇൻഷുറൻസ് പരിരക്ഷ ഇതിൽ ഉൾപ്പെടുന്നു.",
-          "കേടുപാടുകൾ, മോഷണം, നഷ്ടം എന്നിവ സംഭവിച്ചാൽ CDW എടുത്തിട്ടില്ലെങ്കിൽ ഇൻഷുറൻസ് ഡിഡക്റ്റിബിൾ/അധിക തുകയ്ക്ക് വാടകക്കാരൻ ഉത്തരവാദിയായിരിക്കും.",
-          "വ്യവസ്ഥകൾ ലംഘിച്ചാലോ അശ്രദ്ധമായി വാഹനം ഓടിച്ചാലോ അംഗീകൃതമല്ലാത്തവർ ഓടിച്ചാലോ ഇൻഷുറൻസ് പരിരക്ഷ അസാധുവാകും."
-        ],
-        c6Title: "6. ട്രാഫിക് പിഴകളും ടോളുകളും",
-        c6Body: "വാടക കാലയളവിൽ ഉണ്ടാകുന്ന എല്ലാ ട്രാഫിക് നിയമലംഘനങ്ങൾ, പാർക്കിംഗ് പിഴകൾ, സ്പീഡ് ക്യാമറ പിഴകൾ, റോഡ് ടോളുകൾ എന്നിവയ്ക്ക് വാടകക്കാരൻ പൂർണ്ണ ഉത്തരവാദിയായിരിക്കും.",
-        c7Title: "7. അപകടങ്ങൾ, മോഷണം, തകരാറുകൾ",
-        c7Body: "അപകടം, മോഷണം, അല്ലെങ്കിൽ യന്ത്രത്തകരാർ എന്നിവ ഉണ്ടായാൽ ഉടൻ ഉടമയെ അറിയിക്കുകയും പോലീസ് റിപ്പോർട്ട് വാങ്ങുകയും വേണം. ഉടമയുടെ മുൻകൂർ അനുമതിയില്ലാതെ അറ്റകുറ്റപ്പണികൾ നടത്താൻ പാടില്ല.",
-        pendingBal: "ബാക്കി അടയ്ക്കാനുള്ള തുക",
-        allowedKm: "അനുവദിച്ച ആകെ KM",
-        agreeLine: "മുകളിൽ പറഞ്ഞ എല്ലാ വ്യവസ്ഥകളും വായിച്ച് സമ്മതിക്കുന്നു.",
-        renterSig: "വാടകക്കാരന്റെ ഒപ്പ്",
-        lessorSig: "ഉടമയുടെ / അംഗീകൃത ഒപ്പ്"
+        title: "A ONE MAGIC RENT A CAR — വാഹന വാടക കരാർ", sub: "A One Magic Rent A car Fleet Management",
+        ref: "കരാർ നമ്പർ", renter: "വാടകക്കാരൻ", license: "ലൈസൻസ് നമ്പർ", idNo: "ഐഡി നമ്പർ",
+        secVeh: "വാഹന വിവരങ്ങൾ", makeModel: "മോഡൽ", yearColor: "വർഷവും നിറവും", regNo: "രജിസ്ട്രേഷൻ നമ്പർ", odoOut: "ആരംഭ KM", fuelType: "ഇന്ധനം",
+        secPeriod: "കാലയളവും നിരക്കുകളും", pickupDt: "എടുക്കുന്ന തീയതി/സമയം", returnDt: "തിരികെ നൽകുന്ന തീയതി/സമയം", rate: "ദിവസ വാടക", perDay: "/ ദിവസം", total: "ആകെ തുക",
+        mileage: "KM പരിധി", excess: "അധിക നിരക്ക്", deposit: "ഡെപ്പോസിറ്റ്", refundable: "(തിരികെ നൽകുമ്പോൾ മടക്കി നൽകും)",
+        c1Title: "1. അംഗീകൃത ഡ്രൈവർമാർ", c1Body: "കരാറിൽ രേഖപ്പെടുത്തിയവർക്ക് മാത്രമേ ഓടിക്കാൻ അനുവാദമുള്ളൂ (കുറഞ്ഞത് 18 വയസ്സ്, ലൈസൻസ്).",
+        c2Title: "2. അവസ്ഥയും തിരികെ നൽകലും", c2Body: "നല്ല നിലയിൽ കൈപ്പറ്റിയ വാഹനം നിശ്ചിത സമയത്ത് അതേ നിലയിൽ തിരികെ നൽകണം.",
+        c3Title: "3. നിരോധിത ഉപയോഗങ്ങൾ", c3List: ["നിയമവിരുദ്ധ ആവശ്യങ്ങൾക്കും റേസിംഗിനും പാടില്ല.", "മദ്യമോ ലഹരിയോ ഉപയോഗിച്ച് ഓടിക്കരുത്."],
+        c4Title: "4. റദ്ദാക്കൽ", c4Body: "വ്യവസ്ഥകൾ ലംഘിച്ചാൽ അറിയിപ്പില്ലാതെ വാഹനം തിരികെ എടുക്കാം.",
+        c5Title: "5. ഇൻഷുറൻസ്", c5List: ["അടിസ്ഥാന തേർഡ്-പാർട്ടി ഇൻഷുറൻസ് ഉൾപ്പെടുന്നു.", "CDW ഇല്ലെങ്കിൽ ഡിഡക്റ്റിബിൾ വാടകക്കാരൻ വഹിക്കണം.", "ലംഘനങ്ങളിൽ ഇൻഷുറൻസ് അസാധുവാകും."],
+        c6Title: "6. പിഴകളും ടോളുകളും", c6Body: "എല്ലാ ട്രാഫിക് പിഴകളും ടോളുകളും വാടകക്കാരന്റെ ഉത്തരവാദിത്തമാണ്.",
+        c7Title: "7. അപകടങ്ങൾ", c7Body: "ഉടൻ അറിയിച്ച് പോലീസ് റിപ്പോർട്ട് വാങ്ങുക. അനുമതിയില്ലാതെ റിപ്പയർ ചെയ്യരുത്.",
+        pendingBal: "ബാക്കി തുക", allowedKm: "അനുവദിച്ച KM", agreeLine: "വ്യവസ്ഥകൾ വായിച്ച് സമ്മതിക്കുന്നു.",
+        renterSig: "വാടകക്കാരന്റെ ഒപ്പ്", lessorSig: "ഉടമയുടെ ഒപ്പ്"
       }
     };
 
@@ -1374,34 +790,24 @@
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function fmtNum(n) {
-      const num = Number(n || 0);
-      return num.toLocaleString("en-US", { maximumFractionDigits: 2 });
-    }
-
-    function fmtDateTime(dt) {
-      if (!dt) return "-";
-      return String(dt).replace("T", " ");
-    }
-
-    function esc(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+    function fmtNum(n) { return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+    function fmtDateTime(dt) { return dt ? String(dt).replace("T", " ") : "-"; }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 
     function formatSriLankaPhone(raw) {
       let digits = String(raw || "").replace(/[^\d]/g, "");
       if (!digits) return "";
-      if (digits.startsWith("0094")) {
-        digits = "94" + digits.slice(4);
-      } else if (digits.startsWith("0") && digits.length === 10) {
-        digits = "94" + digits.slice(1);
-      } else if (digits.length === 9 && digits.startsWith("7")) {
-        digits = "94" + digits;
-      }
+      if (digits.startsWith("0094")) digits = "94" + digits.slice(4);
+      else if (digits.startsWith("0") && digits.length === 10) digits = "94" + digits.slice(1);
+      else if (digits.length === 9 && digits.startsWith("7")) digits = "94" + digits;
       return digits;
+    }
+
+    function getLocalWithdrawals() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_WD_KEY) || "[]"); } catch { return []; }
+    }
+    function setLocalWithdrawals(list) {
+      localStorage.setItem(LOCAL_WD_KEY, JSON.stringify(list));
     }
 
     async function loadAllData(showAlert = false) {
@@ -1412,11 +818,15 @@
           state.vehicles = data.vehicles || [];
           state.bookings = data.bookings || [];
           state.repairs = data.repairs || [];
+          const sheetWd = data.withdrawals || [];
+          const localWd = getLocalWithdrawals();
+          state.withdrawals = sheetWd.length ? sheetWd : localWd;
           renderAll();
           if (showAlert) alert("Data refreshed from Google Sheet.");
         }
       } catch (err) {
-        console.error("Load error:", err);
+        state.withdrawals = getLocalWithdrawals();
+        renderAll();
       }
     }
 
@@ -1429,15 +839,19 @@
         });
         const text = await res.text();
         try { return JSON.parse(text); } catch { return { success: true }; }
-      } catch (err) {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, payload })
-        });
-        return { success: true, assumed: true };
+      } catch {
+        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action, payload }) });
+        return { success: true };
       }
+    }
+
+    function getCashSummary() {
+      const collected = state.bookings.reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
+      const pending = state.bookings.reduce((s, b) => s + Number(b.Pending_Amount || 0), 0);
+      const withdrawn = state.withdrawals.reduce((s, w) => s + Number(w.Amount || 0), 0);
+      const repairs = state.repairs.reduce((s, r) => s + Number(r.Cost || 0), 0);
+      const balanceCash = collected - withdrawn - repairs;
+      return { collected, pending, withdrawn, repairs, balanceCash };
     }
 
     function renderAll() {
@@ -1447,6 +861,7 @@
       populateRepairVehicles();
       renderFleetStatus();
       renderRentsPage();
+      renderWithdrawalsPage();
       renderRepairsPage();
       renderHistoryPage();
       renderCharts();
@@ -1457,65 +872,34 @@
       const availV = state.vehicles.filter(v => String(v.Status).toLowerCase() === "available").length;
       const bookedV = state.vehicles.filter(v => String(v.Status).toLowerCase() === "booked").length;
       const activeB = state.bookings.filter(b => String(b.Booking_Status).toLowerCase() === "active").length;
-
-      const rentReceived = state.bookings.reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
-      const pendingRent = state.bookings.reduce((s, b) => s + Number(b.Pending_Amount || 0), 0);
+      const cash = getCashSummary();
 
       document.getElementById("statTotalVehicles").textContent = totalV;
       document.getElementById("statAvailSplit").textContent = `${availV} Available · ${bookedV} Booked`;
       document.getElementById("statActiveBookings").textContent = activeB;
-      document.getElementById("statRentReceived").textContent = fmtNum(rentReceived);
-      document.getElementById("statPendingRent").textContent = fmtNum(pendingRent);
+      document.getElementById("statRentReceived").textContent = fmtNum(cash.collected);
+      document.getElementById("statTotalWithdrawn").textContent = `-${fmtNum(cash.withdrawn)}`;
+      document.getElementById("statBalanceCash").textContent = fmtNum(cash.balanceCash);
+      document.getElementById("statPendingNote").textContent = `Pending rent: ${fmtNum(cash.pending)} · Repair: -${fmtNum(cash.repairs)}`;
 
       const recent = [...state.bookings].reverse().slice(0, 6);
       const tbody = document.getElementById("homeRecentBookings");
-      if (!recent.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No bookings yet</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = recent.map(b => {
+      tbody.innerHTML = recent.length ? recent.map(b => {
         const isActive = String(b.Booking_Status).toLowerCase() === "active";
-        return `
-          <tr>
-            <td><strong>${esc(b.Booking_ID)}</strong></td>
-            <td>${esc(b.Vehicle_Name)}</td>
-            <td>${esc(b.Customer_Name)}</td>
-            <td><span class="badge ${isActive ? "badge-warn" : "badge-ok"}">${esc(b.Booking_Status)}</span></td>
-          </tr>
-        `;
-      }).join("");
+        return `<tr><td><strong>${esc(b.Booking_ID)}</strong></td><td>${esc(b.Vehicle_Name)}</td><td>${esc(b.Customer_Name)}</td><td><span class="badge ${isActive ? "badge-warn" : "badge-ok"}">${esc(b.Booking_Status)}</span></td></tr>`;
+      }).join("") : `<tr><td colspan="4" style="color:var(--muted);">No bookings yet</td></tr>`;
     }
 
     function renderVehiclesPage() {
       const tbody = document.getElementById("vehiclesListBody");
-      if (!state.vehicles.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);">No vehicles added yet</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = state.vehicles.map(v => {
+      tbody.innerHTML = state.vehicles.length ? state.vehicles.map(v => {
         const avail = String(v.Status).toLowerCase() === "available";
-        return `
-          <tr>
-            <td>${esc(v.Vehicle_ID)}</td>
-            <td><strong>${esc(v.Vehicle_Name)}</strong></td>
-            <td>${esc(v.Year_Color || "-")}</td>
-            <td>${esc(v.Reg_Number)}</td>
-            <td>${esc(v.Fuel_Type || "Petrol")}</td>
-            <td>${fmtNum(v.Daily_Rate)}</td>
-            <td>${fmtNum(v.Daily_KM_Limit)} KM/d</td>
-            <td>${fmtNum(v.Current_KM)} KM</td>
-            <td><span class="badge ${avail ? "badge-ok" : "badge-warn"}">${esc(v.Status)}</span></td>
-          </tr>
-        `;
-      }).join("");
+        return `<tr><td>${esc(v.Vehicle_ID)}</td><td><strong>${esc(v.Vehicle_Name)}</strong></td><td>${esc(v.Year_Color || "-")}</td><td>${esc(v.Reg_Number)}</td><td>${esc(v.Fuel_Type || "Petrol")}</td><td>${fmtNum(v.Daily_Rate)}</td><td>${fmtNum(v.Daily_KM_Limit)} KM/d</td><td>${fmtNum(v.Current_KM)} KM</td><td><span class="badge ${avail ? "badge-ok" : "badge-warn"}">${esc(v.Status)}</span></td></tr>`;
+      }).join("") : `<tr><td colspan="9" style="color:var(--muted);">No vehicles added yet</td></tr>`;
     }
 
     async function handleAddVehicle(e) {
       e.preventDefault();
-      const btn = document.getElementById("btnAddVehicle");
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-
       const payload = {
         Vehicle_Name: document.getElementById("vehName").value.trim(),
         Year_Color: document.getElementById("vehYearColor").value.trim(),
@@ -1527,38 +911,21 @@
         Extra_KM_Rate: Number(document.getElementById("vehExtraKmRate").value || 0),
         Current_KM: Number(document.getElementById("vehStartKm").value || 0)
       };
-
       const res = await postAction("addVehicle", payload);
-      btn.disabled = false;
-      btn.textContent = "Save Vehicle";
-
-      if (res.success) {
-        document.getElementById("addVehicleForm").reset();
-        document.getElementById("vehKmLimit").value = 250;
-        document.getElementById("vehExtraKmRate").value = 50;
-        await loadAllData(false);
-        alert("Vehicle added successfully.");
-      } else {
-        alert("Failed to add vehicle: " + (res.message || "Unknown error"));
-      }
+      if (res.success) { document.getElementById("addVehicleForm").reset(); await loadAllData(false); alert("Vehicle added."); }
     }
 
     function populateBookingVehicles(preselectId = "") {
       const sel = document.getElementById("bkgVehicle");
       const avail = state.vehicles.filter(v => String(v.Status).toLowerCase() === "available");
-      if (!avail.length) {
-        sel.innerHTML = `<option value="">No available vehicles</option>`;
-        return;
-      }
-      sel.innerHTML = `<option value="">-- Choose Vehicle --</option>` + avail.map(v =>
-        `<option value="${esc(v.Vehicle_ID)}" ${v.Vehicle_ID === preselectId ? "selected" : ""}>${esc(v.Vehicle_Name)} (${esc(v.Reg_Number)})</option>`
-      ).join("");
+      sel.innerHTML = avail.length
+        ? `<option value="">-- Choose Vehicle --</option>` + avail.map(v => `<option value="${esc(v.Vehicle_ID)}" ${v.Vehicle_ID === preselectId ? "selected" : ""}>${esc(v.Vehicle_Name)} (${esc(v.Reg_Number)})</option>`).join("")
+        : `<option value="">No available vehicles</option>`;
       if (preselectId) onBookingVehicleChange();
     }
 
     function onBookingVehicleChange() {
-      const vid = document.getElementById("bkgVehicle").value;
-      const v = state.vehicles.find(item => String(item.Vehicle_ID) === String(vid));
+      const v = state.vehicles.find(item => String(item.Vehicle_ID) === String(document.getElementById("bkgVehicle").value));
       if (!v) return;
       document.getElementById("bkgYearColor").value = v.Year_Color || "";
       if (v.Fuel_Type) document.getElementById("bkgFuelType").value = v.Fuel_Type;
@@ -1570,32 +937,21 @@
     }
 
     function calcDaysBetweenDateTimes(fromStr, toStr) {
-      if (!fromStr || !toStr) return 1;
-      const d1 = new Date(fromStr);
-      const d2 = new Date(toStr);
-      const diffMs = d2 - d1;
+      const diffMs = new Date(toStr) - new Date(fromStr);
       if (isNaN(diffMs) || diffMs <= 0) return 1;
-      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-      return days > 0 ? days : 1;
+      return Math.max(1, Math.ceil(diffMs / 86400000));
     }
 
     function recalcBooking() {
-      const days = calcDaysBetweenDateTimes(
-        document.getElementById("bkgPickupDateTime").value,
-        document.getElementById("bkgReturnDateTime").value
-      );
+      const days = calcDaysBetweenDateTimes(document.getElementById("bkgPickupDateTime").value, document.getElementById("bkgReturnDateTime").value);
       const rate = Number(document.getElementById("bkgRate").value || 0);
       const kmLimit = Number(document.getElementById("bkgKmLimit").value || 0);
       const deposit = Number(document.getElementById("bkgDeposit").value || 0);
-
       const total = days * rate;
-      const pending = Math.max(0, total - deposit);
-      const allowedKm = days * kmLimit;
-
       document.getElementById("calcDays").textContent = days;
       document.getElementById("calcTotal").textContent = fmtNum(total);
-      document.getElementById("calcPending").textContent = fmtNum(pending);
-      document.getElementById("calcAllowedKm").textContent = `${fmtNum(allowedKm)} KM`;
+      document.getElementById("calcPending").textContent = fmtNum(Math.max(0, total - deposit));
+      document.getElementById("calcAllowedKm").textContent = `${fmtNum(days * kmLimit)} KM`;
     }
 
     function getCurrentBookingDraft() {
@@ -1606,127 +962,51 @@
       const days = calcDaysBetweenDateTimes(pickupDt, returnDt);
       const rate = Number(document.getElementById("bkgRate").value || 0);
       const kmLimit = Number(document.getElementById("bkgKmLimit").value || 0);
-      const extraRate = Number(document.getElementById("bkgExtraKmRate").value || 0);
-      const startKm = Number(document.getElementById("bkgStartKm").value || 0);
       const deposit = Number(document.getElementById("bkgDeposit").value || 0);
       const total = days * rate;
-      const pending = Math.max(0, total - deposit);
-
       return {
-        Booking_ID: "NEW",
-        Vehicle_ID: vid,
-        Vehicle_Name: veh.Vehicle_Name || "Vehicle",
-        Reg_Number: veh.Reg_Number || "",
-        Year_Color: document.getElementById("bkgYearColor").value.trim(),
-        Fuel_Type: document.getElementById("bkgFuelType").value || "Petrol",
-        Customer_Name: document.getElementById("bkgCustomer").value.trim(),
-        Phone: document.getElementById("bkgPhone").value.trim(),
-        License_No: document.getElementById("bkgLicense").value.trim(),
-        ID_Number: document.getElementById("bkgIdNumber").value.trim(),
-        Pickup_Date_Time: pickupDt,
-        Return_Date_Time: returnDt,
-        Total_Days: days,
-        Daily_Rate: rate,
-        Daily_KM_Limit: kmLimit,
-        Allowed_KM: days * kmLimit,
-        Extra_KM_Rate: extraRate,
-        Start_KM: startKm,
-        Security_Deposit: deposit,
-        Total_Amount: total,
-        Pending_Amount: pending,
-        Agreement_Lang: document.getElementById("bkgLang").value || "English"
+        Booking_ID: "NEW", Vehicle_ID: vid, Vehicle_Name: veh.Vehicle_Name || "Vehicle", Reg_Number: veh.Reg_Number || "",
+        Year_Color: document.getElementById("bkgYearColor").value.trim(), Fuel_Type: document.getElementById("bkgFuelType").value,
+        Customer_Name: document.getElementById("bkgCustomer").value.trim(), Phone: document.getElementById("bkgPhone").value.trim(),
+        License_No: document.getElementById("bkgLicense").value.trim(), ID_Number: document.getElementById("bkgIdNumber").value.trim(),
+        Pickup_Date_Time: pickupDt, Return_Date_Time: returnDt, Total_Days: days, Daily_Rate: rate,
+        Daily_KM_Limit: kmLimit, Allowed_KM: days * kmLimit, Extra_KM_Rate: Number(document.getElementById("bkgExtraKmRate").value || 0),
+        Start_KM: Number(document.getElementById("bkgStartKm").value || 0), Security_Deposit: deposit,
+        Total_Amount: total, Pending_Amount: Math.max(0, total - deposit), Agreement_Lang: document.getElementById("bkgLang").value
       };
     }
 
     function setDefaultBookingDateTimes() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T09:00`;
-      const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      const tomorrowIso = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T09:00`;
-      document.getElementById("bkgPickupDateTime").value = todayIso;
-      document.getElementById("bkgReturnDateTime").value = tomorrowIso;
+      const now = new Date(), pad = n => String(n).padStart(2, "0");
+      document.getElementById("bkgPickupDateTime").value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T09:00`;
+      const tm = new Date(now.getTime() + 86400000);
+      document.getElementById("bkgReturnDateTime").value = `${tm.getFullYear()}-${pad(tm.getMonth()+1)}-${pad(tm.getDate())}T09:00`;
     }
 
     async function handleCreateBooking(e) {
       e.preventDefault();
       const draft = getCurrentBookingDraft();
-      if (!draft.Vehicle_ID) {
-        alert("Please select an available vehicle.");
-        return;
-      }
-
-      const btn = document.getElementById("btnSubmitBooking");
-      btn.disabled = true;
-      btn.textContent = "Submitting...";
-
+      if (!draft.Vehicle_ID) return alert("Select a vehicle.");
       const res = await postAction("createBooking", draft);
-      btn.disabled = false;
-      btn.textContent = "Submit Booking";
-
       if (res.success) {
-        const bookingId = res.bookingId || "BKG-NEW";
-        const savedRecord = { ...draft, Booking_ID: bookingId };
+        const saved = { ...draft, Booking_ID: res.bookingId || "BKG-NEW" };
         document.getElementById("bookingForm").reset();
-        setDefaultBookingDateTimes();
-        recalcBooking();
+        setDefaultBookingDateTimes(); recalcBooking();
         await loadAllData(false);
-
-        document.getElementById("successModalBody").innerHTML = `
-          <p style="margin-bottom:10px;">Your booking has been recorded.</p>
-          <p><strong>Booking ID:</strong> ${esc(bookingId)}</p>
-          <p><strong>Vehicle:</strong> ${esc(savedRecord.Vehicle_Name)} (${esc(savedRecord.Year_Color)}) — ${esc(savedRecord.Reg_Number)}</p>
-          <p><strong>Renter:</strong> ${esc(savedRecord.Customer_Name)} | <strong>ID:</strong> ${esc(savedRecord.ID_Number)}</p>
-          <p><strong>Total Rent:</strong> ${fmtNum(savedRecord.Total_Amount)} | <strong>Security Deposit:</strong> ${fmtNum(savedRecord.Security_Deposit)}</p>
-          <p><strong>Odometer Out:</strong> ${fmtNum(savedRecord.Start_KM)} KM | <strong>Fuel Type:</strong> ${esc(savedRecord.Fuel_Type)}</p>
-        `;
-
+        document.getElementById("successModalBody").innerHTML = `<p><strong>Booking ID:</strong> ${esc(saved.Booking_ID)}</p><p><strong>Renter:</strong> ${esc(saved.Customer_Name)}</p><p><strong>Total:</strong> ${fmtNum(saved.Total_Amount)} | <strong>Deposit:</strong> ${fmtNum(saved.Security_Deposit)}</p>`;
         const actions = document.getElementById("successModalActions");
         actions.innerHTML = "";
-
-        const agrBtn = document.createElement("button");
-        agrBtn.className = "btn btn-primary";
-        agrBtn.textContent = "Open Agreement PDF";
-        agrBtn.onclick = () => {
-          closeModal("successModal");
-          openAgreementModal(savedRecord);
-        };
-
-        const waBtn = document.createElement("button");
-        waBtn.className = "btn btn-success";
-        waBtn.textContent = "Send WhatsApp";
-        waBtn.onclick = () => sendWhatsAppBooking(savedRecord);
-
-        const doneBtn = document.createElement("button");
-        doneBtn.className = "btn btn-outline";
-        doneBtn.textContent = "Close";
-        doneBtn.onclick = () => closeModal("successModal");
-
-        actions.append(agrBtn, waBtn, doneBtn);
+        const b1 = document.createElement("button"); b1.className = "btn btn-primary"; b1.textContent = "Agreement PDF"; b1.onclick = () => { closeModal("successModal"); openAgreementModal(saved); };
+        const b2 = document.createElement("button"); b2.className = "btn btn-success"; b2.textContent = "WhatsApp"; b2.onclick = () => sendWhatsAppBooking(saved);
+        const b3 = document.createElement("button"); b3.className = "btn btn-outline"; b3.textContent = "Close"; b3.onclick = () => closeModal("successModal");
+        actions.append(b1, b2, b3);
         openModal("successModal");
-      } else {
-        alert("Booking failed: " + (res.message || "Unknown error"));
       }
     }
 
-    function syncFormLangToPreview() {
-      const lang = document.getElementById("bkgLang").value;
-      if (window.currentAgreementBooking) {
-        window.currentAgreementBooking.Agreement_Lang = lang;
-      }
-    }
-
-    function previewCurrentFormAgreement() {
-      const draft = getCurrentBookingDraft();
-      openAgreementModal(draft);
-    }
-
-    function switchAgreementLanguage(lang) {
-      if (!window.currentAgreementBooking) return;
-      window.currentAgreementBooking.Agreement_Lang = lang;
-      document.getElementById("bkgLang").value = lang;
-      renderAgreementSheet(window.currentAgreementBooking);
-    }
+    function syncFormLangToPreview() { if (window.currentAgreementBooking) window.currentAgreementBooking.Agreement_Lang = document.getElementById("bkgLang").value; }
+    function previewCurrentFormAgreement() { openAgreementModal(getCurrentBookingDraft()); }
+    function switchAgreementLanguage(lang) { if (!window.currentAgreementBooking) return; window.currentAgreementBooking.Agreement_Lang = lang; renderAgreementSheet(window.currentAgreementBooking); }
 
     function openAgreementModal(b) {
       window.currentAgreementBooking = { ...b };
@@ -1738,218 +1018,119 @@
     }
 
     function renderAgreementSheet(b) {
-      const langKey = AGREEMENT_I18N[b.Agreement_Lang] ? b.Agreement_Lang : "English";
-      const t = AGREEMENT_I18N[langKey];
-
+      const t = AGREEMENT_I18N[AGREEMENT_I18N[b.Agreement_Lang] ? b.Agreement_Lang : "English"];
       document.getElementById("agreementSheetContainer").innerHTML = `
-        <div class="agreement-sheet ${esc(t.langClass)}">
+        <div class="agreement-sheet">
           <div class="agr-header">
-            <div>
-              <div style="font-size:0.98rem;font-weight:900;letter-spacing:0.2px;">${esc(t.title)}</div>
-              <div style="font-size:0.68rem;color:#475569;">${esc(t.sub)}</div>
-            </div>
+            <div><div style="font-size:0.95rem;font-weight:900;">${esc(t.title)}</div><div style="font-size:0.68rem;color:#475569;">${esc(t.sub)}</div></div>
             <div style="text-align:right;font-size:0.68rem;">
-              <div><strong>${esc(t.ref)}:</strong> ${esc(b.Booking_ID || "AGR")}</div>
-              <div><strong>${esc(t.renter)}:</strong> ${esc(b.Customer_Name || "-")} (${esc(b.Phone || "-")})</div>
-              <div><strong>${esc(t.idNo)}:</strong> ${esc(b.ID_Number || "-")} | <strong>${esc(t.license)}:</strong> ${esc(b.License_No || "-")}</div>
+              <div><strong>${esc(t.ref)}:</strong> ${esc(b.Booking_ID)}</div>
+              <div><strong>${esc(t.renter)}:</strong> ${esc(b.Customer_Name)} (${esc(b.Phone)})</div>
+              <div><strong>${esc(t.idNo)}:</strong> ${esc(b.ID_Number)} | <strong>${esc(t.license)}:</strong> ${esc(b.License_No)}</div>
             </div>
           </div>
-
           <div class="agr-box-grid">
             <div class="agr-subcard">
               <div class="agr-subcard-title">${esc(t.secVeh)}</div>
-              <div class="agr-kv"><span>${esc(t.makeModel)}:</span><strong>${esc(b.Vehicle_Name || "-")}</strong></div>
-              <div class="agr-kv"><span>${esc(t.yearColor)}:</span><strong>${esc(b.Year_Color || "-")}</strong></div>
-              <div class="agr-kv"><span>${esc(t.regNo)}:</span><strong>${esc(b.Reg_Number || "-")}</strong></div>
+              <div class="agr-kv"><span>${esc(t.makeModel)}:</span><strong>${esc(b.Vehicle_Name)}</strong></div>
+              <div class="agr-kv"><span>${esc(t.yearColor)}:</span><strong>${esc(b.Year_Color)}</strong></div>
+              <div class="agr-kv"><span>${esc(t.regNo)}:</span><strong>${esc(b.Reg_Number)}</strong></div>
               <div class="agr-kv"><span>${esc(t.odoOut)}:</span><strong>${fmtNum(b.Start_KM)} km</strong></div>
-              <div class="agr-kv"><span>${esc(t.fuelType)}:</span><strong>${esc(b.Fuel_Type || "Petrol")}</strong></div>
+              <div class="agr-kv"><span>${esc(t.fuelType)}:</span><strong>${esc(b.Fuel_Type)}</strong></div>
             </div>
-
             <div class="agr-subcard">
               <div class="agr-subcard-title">${esc(t.secPeriod)}</div>
               <div class="agr-kv"><span>${esc(t.pickupDt)}:</span><strong>${esc(fmtDateTime(b.Pickup_Date_Time))}</strong></div>
               <div class="agr-kv"><span>${esc(t.returnDt)}:</span><strong>${esc(fmtDateTime(b.Return_Date_Time))} (${b.Total_Days}d)</strong></div>
-              <div class="agr-kv"><span>${esc(t.rate)}:</span><strong>${fmtNum(b.Daily_Rate)} ${esc(t.perDay)} (${esc(t.total)}: ${fmtNum(b.Total_Amount)})</strong></div>
-              <div class="agr-kv"><span>${esc(t.mileage)}:</span><strong>${fmtNum(b.Daily_KM_Limit)} km/day (${esc(t.excess)}: ${fmtNum(b.Extra_KM_Rate)}/km)</strong></div>
-              <div class="agr-kv"><span>${esc(t.deposit)}:</span><strong>${fmtNum(b.Security_Deposit || 0)} ${esc(t.refundable)}</strong></div>
+              <div class="agr-kv"><span>${esc(t.rate)}:</span><strong>${fmtNum(b.Daily_Rate)} ${esc(t.perDay)} (${fmtNum(b.Total_Amount)})</strong></div>
+              <div class="agr-kv"><span>${esc(t.mileage)}:</span><strong>${fmtNum(b.Daily_KM_Limit)} km/d (${esc(t.excess)} ${fmtNum(b.Extra_KM_Rate)}/km)</strong></div>
+              <div class="agr-kv"><span>${esc(t.deposit)}:</span><strong>${fmtNum(b.Security_Deposit)} ${esc(t.refundable)}</strong></div>
             </div>
           </div>
-
           <div class="agr-clauses">
             <div>
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c1Title)}</div>
-                <div class="clause-text">${esc(t.c1Body)}</div>
-              </div>
-
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c2Title)}</div>
-                <div class="clause-text">${esc(t.c2Body)}</div>
-              </div>
-
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c3Title)}</div>
-                <ul class="clause-list">
-                  ${t.c3List.map(item => `<li>${esc(item)}</li>`).join("")}
-                </ul>
-              </div>
-
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c4Title)}</div>
-                <div class="clause-text">${esc(t.c4Body)}</div>
-              </div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c1Title)}</div><div class="clause-text">${esc(t.c1Body)}</div></div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c2Title)}</div><div class="clause-text">${esc(t.c2Body)}</div></div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c3Title)}</div><ul class="clause-list">${t.c3List.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c4Title)}</div><div class="clause-text">${esc(t.c4Body)}</div></div>
             </div>
-
             <div>
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c5Title)}</div>
-                <ul class="clause-list">
-                  ${t.c5List.map(item => `<li>${esc(item)}</li>`).join("")}
-                </ul>
-              </div>
-
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c6Title)}</div>
-                <div class="clause-text">${esc(t.c6Body)}</div>
-              </div>
-
-              <div class="clause-item">
-                <div class="clause-title">${esc(t.c7Title)}</div>
-                <div class="clause-text">${esc(t.c7Body)}</div>
-              </div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c5Title)}</div><ul class="clause-list">${t.c5List.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c6Title)}</div><div class="clause-text">${esc(t.c6Body)}</div></div>
+              <div class="clause-item"><div class="clause-title">${esc(t.c7Title)}</div><div class="clause-text">${esc(t.c7Body)}</div></div>
             </div>
           </div>
-
-          <div style="display:flex;justify-content:space-between;font-size:0.65rem;color:#334155;">
+          <div style="display:flex;justify-content:space-between;font-size:0.65rem;">
             <span><strong>${esc(t.deposit)}:</strong> ${fmtNum(b.Security_Deposit)} | <strong>${esc(t.pendingBal)}:</strong> ${fmtNum(b.Pending_Amount)} | <strong>${esc(t.allowedKm)}:</strong> ${fmtNum(b.Allowed_KM)} km</span>
             <span>${esc(t.agreeLine)}</span>
           </div>
-
           <div class="sig-row">
-            <div class="sig-line">${esc(t.renterSig)} (${esc(b.Customer_Name || "-")})</div>
+            <div class="sig-line">${esc(t.renterSig)} (${esc(b.Customer_Name)})</div>
             <div class="sig-line">${esc(t.lessorSig)}</div>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     async function downloadAgreementPdf() {
       const el = document.querySelector("#agreementSheetContainer .agreement-sheet");
-      if (!el) return;
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-      const b = window.currentAgreementBooking || {};
-      const safeName = String(b.Customer_Name || b.Booking_ID || "Agreement").replace(/[^a-zA-Z0-9_-]/g, "_");
-      if (typeof html2pdf !== "undefined") {
-        const opt = {
-          margin: 5,
-          filename: `NPD_Rental_Agreement_${safeName}.pdf`,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-          pagebreak: { mode: ["avoid-all"] }
-        };
-        html2pdf().set(opt).from(el).save();
-      } else {
-        window.print();
-      }
+      if (!el || typeof html2pdf === "undefined") return window.print();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const safeName = String(window.currentAgreementBooking?.Customer_Name || "Agreement").replace(/[^a-zA-Z0-9_-]/g, "_");
+      html2pdf().set({ margin: 5, filename: `AOneMagic_Agreement_${safeName}.pdf`, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" } }).from(el).save();
     }
 
     function sendWhatsAppBooking(b) {
-      const slPhone = formatSriLankaPhone(b.Phone);
-      const msg = [
-        `NPD Vehicle Rental Agreement (${b.Booking_ID})`,
-        `Renter: ${b.Customer_Name} | ID: ${b.ID_Number || "-"} | License: ${b.License_No || "-"}`,
-        `Vehicle: ${b.Vehicle_Name} (${b.Year_Color || ""}) - Reg: ${b.Reg_Number}`,
-        `Pickup: ${fmtDateTime(b.Pickup_Date_Time)} | Return: ${fmtDateTime(b.Return_Date_Time)}`,
-        `Total Rent: ${fmtNum(b.Total_Amount)} | Security Deposit: ${fmtNum(b.Security_Deposit || 0)} | Pending: ${fmtNum(b.Pending_Amount)}`,
-        `Odometer Out: ${fmtNum(b.Start_KM)} km | Fuel Type: ${b.Fuel_Type || "Petrol"}`,
-        `Mileage Allowance: ${fmtNum(b.Daily_KM_Limit)} km/day (Excess: ${fmtNum(b.Extra_KM_Rate)}/km)`
-      ].join("\n");
-
-      const url = slPhone
-        ? `https://wa.me/${slPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      const p = formatSriLankaPhone(b.Phone);
+      const msg = `A One Magic Rent A car (${b.Booking_ID})\nRenter: ${b.Customer_Name} | ID: ${b.ID_Number}\nVehicle: ${b.Vehicle_Name} (${b.Reg_Number})\nPickup: ${fmtDateTime(b.Pickup_Date_Time)} | Return: ${fmtDateTime(b.Return_Date_Time)}\nTotal: ${fmtNum(b.Total_Amount)} | Deposit: ${fmtNum(b.Security_Deposit)} | Pending: ${fmtNum(b.Pending_Amount)}`;
+      window.open(p ? `https://wa.me/${p}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function renderFleetStatus() {
-      const activeBookings = state.bookings.filter(b => String(b.Booking_Status).toLowerCase() === "active");
-      const bookedBody = document.getElementById("bookedVehiclesBody");
+      const activeB = state.bookings.filter(b => String(b.Booking_Status).toLowerCase() === "active");
+      document.getElementById("bookedVehiclesBody").innerHTML = activeB.length ? activeB.map(b => `
+        <tr>
+          <td><strong>${esc(b.Vehicle_Name)}</strong><br><span style="font-size:0.76rem;color:var(--muted);">${esc(b.Reg_Number)}</span></td>
+          <td>${esc(b.Customer_Name)}<br><span style="font-size:0.76rem;color:var(--muted);">${esc(b.Phone)}</span></td>
+          <td>Out: ${fmtNum(b.Start_KM)} KM</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="openBookingDetails('${esc(b.Booking_ID)}')">Details</button>
+            <button class="btn btn-success btn-sm" onclick="openReturnModal('${esc(b.Booking_ID)}')">Return</button>
+          </td>
+        </tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No booked vehicles</td></tr>`;
 
-      if (!activeBookings.length) {
-        bookedBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No booked vehicles right now</td></tr>`;
-      } else {
-        bookedBody.innerHTML = activeBookings.map(b => `
-          <tr>
-            <td><strong>${esc(b.Vehicle_Name)}</strong><br><span style="font-size:0.76rem;color:var(--muted);">${esc(b.Reg_Number)} · ${esc(b.Year_Color || "")}</span></td>
-            <td>${esc(b.Customer_Name)}<br><span style="font-size:0.76rem;color:var(--muted);">ID: ${esc(b.ID_Number || "-")} · ${esc(b.Phone)}</span></td>
-            <td>Out: ${fmtNum(b.Start_KM)} KM (${esc(b.Fuel_Type || "Petrol")})<br><span style="font-size:0.76rem;color:var(--muted);">Limit: ${fmtNum(b.Allowed_KM)} KM</span></td>
-            <td style="white-space:nowrap;">
-              <button class="btn btn-outline btn-sm" onclick="openBookingDetails('${esc(b.Booking_ID)}')">Details</button>
-              <button class="btn btn-success btn-sm" onclick="openReturnModal('${esc(b.Booking_ID)}')">Return</button>
-            </td>
-          </tr>
-        `).join("");
-      }
-
-      const available = state.vehicles.filter(v => String(v.Status).toLowerCase() === "available");
-      const availBody = document.getElementById("availableVehiclesBody");
-
-      if (!available.length) {
-        availBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No available vehicles</td></tr>`;
-      } else {
-        availBody.innerHTML = available.map(v => `
-          <tr>
-            <td><strong>${esc(v.Vehicle_Name)}</strong><br><span style="font-size:0.76rem;color:var(--muted);">${esc(v.Reg_Number)} · ${esc(v.Year_Color || "")}</span></td>
-            <td>${fmtNum(v.Daily_Rate)}/d<br><span style="font-size:0.76rem;color:var(--muted);">${fmtNum(v.Daily_KM_Limit)} KM/d</span></td>
-            <td>${fmtNum(v.Current_KM)} KM<br><span style="font-size:0.76rem;color:var(--muted);">Fuel: ${esc(v.Fuel_Type || "Petrol")}</span></td>
-            <td><button class="btn btn-accent btn-sm" onclick="quickBookVehicle('${esc(v.Vehicle_ID)}')">Book</button></td>
-          </tr>
-        `).join("");
-      }
+      const avail = state.vehicles.filter(v => String(v.Status).toLowerCase() === "available");
+      document.getElementById("availableVehiclesBody").innerHTML = avail.length ? avail.map(v => `
+        <tr>
+          <td><strong>${esc(v.Vehicle_Name)}</strong><br><span style="font-size:0.76rem;color:var(--muted);">${esc(v.Reg_Number)}</span></td>
+          <td>${fmtNum(v.Daily_Rate)}/d</td>
+          <td>${fmtNum(v.Current_KM)} KM</td>
+          <td><button class="btn btn-accent btn-sm" onclick="quickBookVehicle('${esc(v.Vehicle_ID)}')">Book</button></td>
+        </tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No available vehicles</td></tr>`;
     }
 
-    function openBookingDetails(bookingId) {
-      const b = state.bookings.find(item => String(item.Booking_ID) === String(bookingId));
+    function openBookingDetails(id) {
+      const b = state.bookings.find(x => String(x.Booking_ID) === String(id));
       if (!b) return;
-      document.getElementById("detailsModalBody").innerHTML = `
-        <p><strong>Booking ID:</strong> ${esc(b.Booking_ID)}</p>
-        <p><strong>Vehicle:</strong> ${esc(b.Vehicle_Name)} (${esc(b.Year_Color || "-")}) — Reg: ${esc(b.Reg_Number)}</p>
-        <p><strong>Renter Name:</strong> ${esc(b.Customer_Name)} | <strong>Contact:</strong> ${esc(b.Phone)}</p>
-        <p><strong>ID Number:</strong> ${esc(b.ID_Number || "-")} | <strong>License No:</strong> ${esc(b.License_No)}</p>
-        <p><strong>Pickup:</strong> ${esc(fmtDateTime(b.Pickup_Date_Time))} | <strong>Return:</strong> ${esc(fmtDateTime(b.Return_Date_Time))} (${b.Total_Days}d)</p>
-        <p><strong>Odometer Out:</strong> ${fmtNum(b.Start_KM)} KM | <strong>Fuel Type:</strong> ${esc(b.Fuel_Type || "Petrol")}</p>
-        <p><strong>Mileage Allowance:</strong> ${fmtNum(b.Daily_KM_Limit)} KM/day (Total: ${fmtNum(b.Allowed_KM)} KM) | <strong>Excess Rate:</strong> ${fmtNum(b.Extra_KM_Rate)}/KM</p>
-        <p><strong>Total Rent:</strong> ${fmtNum(b.Total_Amount)} | <strong>Security Deposit:</strong> ${fmtNum(b.Security_Deposit || 0)} | <strong>Pending:</strong> ${fmtNum(b.Pending_Amount)}</p>
-        <div class="btn-row">
-          <button class="btn btn-primary btn-sm" onclick="closeModal('detailsModal'); openAgreementModal(state.bookings.find(x => x.Booking_ID === '${esc(b.Booking_ID)}'))">Open Agreement PDF</button>
-        </div>
-      `;
+      document.getElementById("detailsModalBody").innerHTML = `<p><strong>Booking:</strong> ${esc(b.Booking_ID)}</p><p><strong>Vehicle:</strong> ${esc(b.Vehicle_Name)} (${esc(b.Reg_Number)})</p><p><strong>Renter:</strong> ${esc(b.Customer_Name)} | <strong>ID:</strong> ${esc(b.ID_Number)}</p><p><strong>Total:</strong> ${fmtNum(b.Total_Amount)} | <strong>Deposit:</strong> ${fmtNum(b.Security_Deposit)} | <strong>Pending:</strong> ${fmtNum(b.Pending_Amount)}</p>`;
       openModal("detailsModal");
     }
 
-    function quickBookVehicle(vehicleId) {
+    function quickBookVehicle(vid) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelector('.nav-btn[data-page="booking"]').classList.add("active");
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById("page-booking").classList.add("active");
-      populateBookingVehicles(vehicleId);
+      populateBookingVehicles(vid);
     }
 
-    function openReturnModal(bookingId) {
-      const b = state.bookings.find(item => String(item.Booking_ID) === String(bookingId));
+    function openReturnModal(id) {
+      const b = state.bookings.find(x => String(x.Booking_ID) === String(id));
       if (!b) return;
       activeReturnBooking = b;
       document.getElementById("retBookingId").value = b.Booking_ID;
       document.getElementById("retEndKm").value = b.Start_KM || 0;
       document.getElementById("retPaidAmount").value = b.Security_Deposit || 0;
-      document.getElementById("retSummary").innerHTML = `
-        <strong>${esc(b.Vehicle_Name)} (${esc(b.Reg_Number)})</strong> — Renter: <strong>${esc(b.Customer_Name)}</strong><br>
-        Start KM: <strong>${fmtNum(b.Start_KM)} KM</strong> · Allowed KM: <strong>${fmtNum(b.Allowed_KM)} KM</strong> · Excess Rate: <strong>${fmtNum(b.Extra_KM_Rate)}/KM</strong><br>
-        Base Rent: <strong>${fmtNum(b.Base_Rent || b.Total_Amount)}</strong> · Deposit Paid: <strong>${fmtNum(b.Security_Deposit || 0)}</strong>
-      `;
+      document.getElementById("retSummary").innerHTML = `<strong>${esc(b.Vehicle_Name)}</strong> — ${esc(b.Customer_Name)} | Start KM: <strong>${fmtNum(b.Start_KM)}</strong> | Allowed: <strong>${fmtNum(b.Allowed_KM)}</strong>`;
       recalcReturnKm();
       openModal("returnModal");
     }
@@ -1961,241 +1142,157 @@
       const extraRate = Number(activeReturnBooking.Extra_KM_Rate || 0);
       const baseRent = Number(activeReturnBooking.Base_Rent || activeReturnBooking.Total_Amount || 0);
       const endKm = Number(document.getElementById("retEndKm").value || startKm);
-
-      const drivenKm = Math.max(0, endKm - startKm);
-      const extraKm = Math.max(0, drivenKm - allowedKm);
-      const extraCharge = extraKm * extraRate;
-      const finalTotal = baseRent + extraCharge;
-
-      document.getElementById("retDrivenKm").textContent = `${fmtNum(drivenKm)} KM`;
-      document.getElementById("retExtraKm").textContent = `${fmtNum(extraKm)} KM`;
-      document.getElementById("retExtraCharge").textContent = fmtNum(extraCharge);
-      document.getElementById("retFinalTotal").textContent = fmtNum(finalTotal);
-
-      const alertBox = document.getElementById("retKmAlert");
-      if (extraKm > 0) {
-        alertBox.innerHTML = `<div class="alert-box alert-bad">Mileage allowance exceeded by ${fmtNum(extraKm)} KM! Excess charge: ${fmtNum(extraCharge)}.</div>`;
-      } else {
-        alertBox.innerHTML = `<div class="alert-box alert-ok">Within mileage allowance (${fmtNum(allowedKm)} KM). No excess charge.</div>`;
-      }
+      const driven = Math.max(0, endKm - startKm);
+      const extra = Math.max(0, driven - allowedKm);
+      const charge = extra * extraRate;
+      document.getElementById("retDrivenKm").textContent = `${fmtNum(driven)} KM`;
+      document.getElementById("retExtraKm").textContent = `${fmtNum(extra)} KM`;
+      document.getElementById("retExtraCharge").textContent = fmtNum(charge);
+      document.getElementById("retFinalTotal").textContent = fmtNum(baseRent + charge);
+      document.getElementById("retKmAlert").innerHTML = extra > 0
+        ? `<div class="alert-box alert-bad">Exceeded by ${fmtNum(extra)} KM! Charge: ${fmtNum(charge)}</div>`
+        : `<div class="alert-box alert-ok">Within KM allowance.</div>`;
     }
 
     async function handleReturnVehicle(e) {
       e.preventDefault();
-      if (!activeReturnBooking) return;
       const endKm = Number(document.getElementById("retEndKm").value || 0);
-      const startKm = Number(activeReturnBooking.Start_KM || 0);
-      if (endKm < startKm) {
-        alert("Return odometer cannot be lower than start odometer.");
-        return;
-      }
-
-      const btn = document.getElementById("btnConfirmReturn");
-      btn.disabled = true;
-      btn.textContent = "Updating...";
-
-      const res = await postAction("returnVehicle", {
-        Booking_ID: activeReturnBooking.Booking_ID,
-        End_KM: endKm,
-        Security_Deposit: Number(document.getElementById("retPaidAmount").value || 0)
-      });
-
-      btn.disabled = false;
-      btn.textContent = "Complete Return";
-
-      if (res.success) {
-        closeModal("returnModal");
-        await loadAllData(false);
-        alert("Vehicle returned and odometer updated.");
-      } else {
-        alert("Return update failed: " + (res.message || "Unknown error"));
-      }
+      if (endKm < Number(activeReturnBooking.Start_KM || 0)) return alert("Return KM cannot be lower than start KM.");
+      const res = await postAction("returnVehicle", { Booking_ID: activeReturnBooking.Booking_ID, End_KM: endKm, Security_Deposit: Number(document.getElementById("retPaidAmount").value || 0) });
+      if (res.success) { closeModal("returnModal"); await loadAllData(false); alert("Vehicle returned."); }
     }
 
     function renderRentsPage() {
-      const gross = state.bookings.reduce((s, b) => s + Number(b.Total_Amount || 0), 0);
-      const paid = state.bookings.reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
-      const pending = state.bookings.reduce((s, b) => s + Number(b.Pending_Amount || 0), 0);
-
-      document.getElementById("rentGrossTotal").textContent = fmtNum(gross);
-      document.getElementById("rentReceivedTotal").textContent = fmtNum(paid);
-      document.getElementById("rentPendingTotal").textContent = fmtNum(pending);
+      const cash = getCashSummary();
+      document.getElementById("rentReceivedTotal").textContent = fmtNum(cash.collected);
+      document.getElementById("rentWithdrawnTotal").textContent = `-${fmtNum(cash.withdrawn)}`;
+      document.getElementById("rentRepairTotal").textContent = `-${fmtNum(cash.repairs)}`;
+      document.getElementById("rentNetBalanceTotal").textContent = fmtNum(cash.balanceCash);
 
       const tbody = document.getElementById("rentsTableBody");
-      if (!state.bookings.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">No rent records</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.bookings.map(b => {
+      tbody.innerHTML = state.bookings.length ? state.bookings.map(b => {
         const pend = Number(b.Pending_Amount || 0);
-        const badgeClass = pend <= 0 ? "badge-ok" : (Number(b.Security_Deposit || 0) > 0 ? "badge-warn" : "badge-bad");
-        return `
-          <tr>
-            <td><strong>${esc(b.Booking_ID)}</strong></td>
-            <td>${esc(b.Vehicle_Name)}</td>
-            <td>${esc(b.Customer_Name)}</td>
-            <td>${fmtNum(b.Total_Amount)}</td>
-            <td>${fmtNum(b.Security_Deposit)}</td>
-            <td><strong>${fmtNum(pend)}</strong></td>
-            <td><span class="badge ${badgeClass}">${esc(b.Payment_Status || (pend <= 0 ? "Paid" : "Pending"))}</span></td>
-            <td>
-              ${pend > 0 ? `<button class="btn btn-success btn-sm" onclick="markPaidFull('${esc(b.Booking_ID)}', ${Number(b.Total_Amount || 0)})">Mark Paid</button>` : `<span style="color:var(--muted);font-size:0.78rem;">Settled</span>`}
-            </td>
-          </tr>
-        `;
-      }).join("");
+        return `<tr><td><strong>${esc(b.Booking_ID)}</strong></td><td>${esc(b.Vehicle_Name)}</td><td>${esc(b.Customer_Name)}</td><td>${fmtNum(b.Total_Amount)}</td><td>${fmtNum(b.Security_Deposit)}</td><td><strong>${fmtNum(pend)}</strong></td><td><span class="badge ${pend <= 0 ? "badge-ok" : "badge-warn"}">${pend <= 0 ? "Paid" : "Pending"}</span></td><td>${pend > 0 ? `<button class="btn btn-success btn-sm" onclick="markPaidFull('${esc(b.Booking_ID)}', ${Number(b.Total_Amount || 0)})">Mark Paid</button>` : "Settled"}</td></tr>`;
+      }).join("") : `<tr><td colspan="8" style="color:var(--muted);">No rent records</td></tr>`;
     }
 
     async function markPaidFull(bookingId, totalAmount) {
-      if (!confirm(`Mark booking ${bookingId} as fully paid (${fmtNum(totalAmount)})?`)) return;
-      const res = await postAction("updatePayment", {
-        Booking_ID: bookingId,
-        Security_Deposit: totalAmount
-      });
-      if (res.success) {
-        await loadAllData(false);
-      }
+      if (!confirm(`Mark ${bookingId} as fully paid (${fmtNum(totalAmount)})?`)) return;
+      const res = await postAction("updatePayment", { Booking_ID: bookingId, Security_Deposit: totalAmount });
+      if (res.success) await loadAllData(false);
+    }
+
+    async function handleAddWithdrawal(e) {
+      e.preventDefault();
+      const entry = {
+        Withdrawal_ID: "WD-" + Date.now().toString().slice(-6),
+        Date: document.getElementById("wdDate").value,
+        Person: document.getElementById("wdPerson").value.trim(),
+        Amount: Number(document.getElementById("wdAmount").value || 0),
+        Purpose: document.getElementById("wdPurpose").value.trim()
+      };
+      if (entry.Amount <= 0) return alert("Enter a valid amount.");
+
+      const localList = getLocalWithdrawals();
+      localList.push(entry);
+      setLocalWithdrawals(localList);
+      state.withdrawals = localList;
+
+      await postAction("addWithdrawal", entry);
+      document.getElementById("withdrawalForm").reset();
+      document.getElementById("wdDate").valueAsDate = new Date();
+      renderAll();
+    }
+
+    function deleteLocalWithdrawal(id) {
+      if (!confirm("Remove this withdrawal entry?")) return;
+      const list = getLocalWithdrawals().filter(x => x.Withdrawal_ID !== id);
+      setLocalWithdrawals(list);
+      state.withdrawals = list;
+      renderAll();
+    }
+
+    function renderWithdrawalsPage() {
+      const cash = getCashSummary();
+      document.getElementById("wdBalanceBanner").textContent = `Available Balance: ${fmtNum(cash.balanceCash)} (Total Taken: -${fmtNum(cash.withdrawn)})`;
+      const tbody = document.getElementById("withdrawalsTableBody");
+      tbody.innerHTML = state.withdrawals.length ? [...state.withdrawals].reverse().map(w => `
+        <tr>
+          <td>${esc(w.Withdrawal_ID)}</td>
+          <td>${esc(w.Date)}</td>
+          <td><strong>${esc(w.Person)}</strong></td>
+          <td>${esc(w.Purpose)}</td>
+          <td style="color:var(--danger);font-weight:800;">-${fmtNum(w.Amount)}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="deleteLocalWithdrawal('${esc(w.Withdrawal_ID)}')">Delete</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" style="color:var(--muted);">No withdrawals recorded yet</td></tr>`;
     }
 
     function populateRepairVehicles() {
       const sel = document.getElementById("repVehicle");
-      if (!state.vehicles.length) {
-        sel.innerHTML = `<option value="">No vehicles available</option>`;
-        return;
-      }
-      sel.innerHTML = `<option value="">-- Choose Vehicle --</option>` + state.vehicles.map(v =>
-        `<option value="${esc(v.Vehicle_ID)}">${esc(v.Vehicle_Name)} (${esc(v.Reg_Number)})</option>`
-      ).join("");
+      sel.innerHTML = state.vehicles.length
+        ? `<option value="">-- Choose Vehicle --</option>` + state.vehicles.map(v => `<option value="${esc(v.Vehicle_ID)}">${esc(v.Vehicle_Name)} (${esc(v.Reg_Number)})</option>`).join("")
+        : `<option value="">No vehicles</option>`;
     }
 
     async function handleAddRepair(e) {
       e.preventDefault();
-      const vid = document.getElementById("repVehicle").value;
-      if (!vid) {
-        alert("Please select a vehicle.");
-        return;
-      }
-
-      const btn = document.getElementById("btnAddRepair");
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-
-      const res = await postAction("addRepair", {
-        Vehicle_ID: vid,
+      const payload = {
+        Vehicle_ID: document.getElementById("repVehicle").value,
         Date: document.getElementById("repDate").value,
         Cost: Number(document.getElementById("repCost").value || 0),
         Remarks: document.getElementById("repRemarks").value.trim()
-      });
-
-      btn.disabled = false;
-      btn.textContent = "Save Repair";
-
-      if (res.success) {
-        document.getElementById("repairForm").reset();
-        document.getElementById("repDate").valueAsDate = new Date();
-        await loadAllData(false);
-        alert("Repair entry saved.");
-      } else {
-        alert("Failed to save repair: " + (res.message || "Unknown error"));
-      }
+      };
+      const res = await postAction("addRepair", payload);
+      if (res.success) { document.getElementById("repairForm").reset(); document.getElementById("repDate").valueAsDate = new Date(); await loadAllData(false); }
     }
 
     function renderRepairsPage() {
       const tbody = document.getElementById("repairsTableBody");
-      if (!state.repairs.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No repair logs yet</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = [...state.repairs].reverse().map(r => `
-        <tr>
-          <td>${esc(r.Repair_ID)}</td>
-          <td>${esc(r.Date)}</td>
-          <td><strong>${esc(r.Vehicle_Name)}</strong> (${esc(r.Reg_Number)})</td>
-          <td>${esc(r.Remarks)}</td>
-          <td><strong>${fmtNum(r.Cost)}</strong></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = state.repairs.length ? [...state.repairs].reverse().map(r => `<tr><td>${esc(r.Repair_ID)}</td><td>${esc(r.Date)}</td><td><strong>${esc(r.Vehicle_Name)}</strong> (${esc(r.Reg_Number)})</td><td>${esc(r.Remarks)}</td><td><strong>${fmtNum(r.Cost)}</strong></td></tr>`).join("") : `<tr><td colspan="5" style="color:var(--muted);">No repair logs</td></tr>`;
     }
 
     function renderHistoryPage() {
       const tbody = document.getElementById("vehicleHistoryBody");
-      if (!state.vehicles.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No vehicle history available</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.vehicles.map(v => {
-        const vBookings = state.bookings.filter(b => String(b.Vehicle_ID) === String(v.Vehicle_ID));
-        const vRepairs = state.repairs.filter(r => String(r.Vehicle_ID) === String(v.Vehicle_ID));
-
-        const totalRent = vBookings.reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
-        const totalRepair = vRepairs.reduce((s, r) => s + Number(r.Cost || 0), 0);
-        const net = totalRent - totalRepair;
-
-        return `
-          <tr>
-            <td><strong>${esc(v.Vehicle_Name)}</strong></td>
-            <td>${esc(v.Reg_Number)}</td>
-            <td>${vBookings.length}</td>
-            <td style="color:var(--success);font-weight:700;">${fmtNum(totalRent)}</td>
-            <td style="color:var(--danger);font-weight:700;">${fmtNum(totalRepair)}</td>
-            <td style="font-weight:700;">${fmtNum(net)}</td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = state.vehicles.length ? state.vehicles.map(v => {
+        const rent = state.bookings.filter(b => String(b.Vehicle_ID) === String(v.Vehicle_ID)).reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
+        const rep = state.repairs.filter(r => String(r.Vehicle_ID) === String(v.Vehicle_ID)).reduce((s, r) => s + Number(r.Cost || 0), 0);
+        return `<tr><td><strong>${esc(v.Vehicle_Name)}</strong></td><td>${esc(v.Reg_Number)}</td><td>${state.bookings.filter(b => String(b.Vehicle_ID) === String(v.Vehicle_ID)).length}</td><td style="color:var(--success);font-weight:700;">${fmtNum(rent)}</td><td style="color:var(--danger);font-weight:700;">${fmtNum(rep)}</td><td style="font-weight:700;">${fmtNum(rent - rep)}</td></tr>`;
+      }).join("") : `<tr><td colspan="6" style="color:var(--muted);">No history</td></tr>`;
     }
 
     function renderCharts() {
-      const paid = state.bookings.reduce((s, b) => s + Number(b.Security_Deposit || 0), 0);
-      const pending = state.bookings.reduce((s, b) => s + Number(b.Pending_Amount || 0), 0);
-
+      const cash = getCashSummary();
       const homeCtx = document.getElementById("homeRentChart");
       if (homeCtx) {
         if (homeChart) homeChart.destroy();
         homeChart = new Chart(homeCtx, {
           type: "doughnut",
           data: {
-            labels: ["Collected / Deposit", "Pending Balance"],
-            datasets: [{
-              data: [paid, pending],
-              backgroundColor: ["#059669", "#f97316"]
-            }]
+            labels: ["Balance Cash", "Withdrawn (-)", "Repairs (-)", "Pending Rent"],
+            datasets: [{ data: [Math.max(0, cash.balanceCash), cash.withdrawn, cash.repairs, cash.pending], backgroundColor: ["#059669", "#e11d48", "#f59e0b", "#0284c7"] }]
           },
           options: { responsive: true, plugins: { legend: { position: "bottom" } } }
         });
       }
-
       const rentsCtx = document.getElementById("rentsBarChart");
       if (rentsCtx) {
         if (rentsChart) rentsChart.destroy();
-        const labels = state.bookings.map(b => b.Booking_ID);
         rentsChart = new Chart(rentsCtx, {
           type: "bar",
           data: {
-            labels,
+            labels: state.bookings.map(b => b.Booking_ID),
             datasets: [
-              {
-                label: "Collected / Deposit",
-                data: state.bookings.map(b => Number(b.Security_Deposit || 0)),
-                backgroundColor: "#0d9488"
-              },
-              {
-                label: "Pending",
-                data: state.bookings.map(b => Number(b.Pending_Amount || 0)),
-                backgroundColor: "#f59e0b"
-              }
+              { label: "Collected", data: state.bookings.map(b => Number(b.Security_Deposit || 0)), backgroundColor: "#0d9488" },
+              { label: "Pending", data: state.bookings.map(b => Number(b.Pending_Amount || 0)), backgroundColor: "#f59e0b" }
             ]
           },
-          options: {
-            responsive: true,
-            scales: { x: { stacked: false }, y: { beginAtZero: true } }
-          }
+          options: { responsive: true, scales: { y: { beginAtZero: true } } }
         });
       }
     }
 
     document.getElementById("repDate").valueAsDate = new Date();
+    document.getElementById("wdDate").valueAsDate = new Date();
     setDefaultBookingDateTimes();
     recalcBooking();
     loadAllData(false);
